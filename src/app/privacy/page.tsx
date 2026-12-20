@@ -61,7 +61,19 @@ export default async function PrivacyPage() {
             ? "Do týchto udalostí nedávame vašu e-mailovú adresu, meno ani text správy. Nahrávanie obrazovky z tejto stránky nespúšťame."
             : "Those events do not include your email address, your name, or the text of a message. This site does not start session recording."}
         </p>
+        <p className="agency-body">
+          {sk
+            ? "Po úspešnom odoslaní formulára môže stránka zaznamenať udalosť generate_lead. V nej je jazyk, téma, cesta stránky a prípadné UTM parametre. Meno, e-mail ani text správy v nej nie sú."
+            : "After a successful form submit, the site may record a generate_lead event. It carries the language, topic, page path, and any UTM parameters. It does not carry the name, email, or message text."}
+        </p>
         <AnalyticsOptOut locale={locale} />
+
+        <h2 className="agency-h2 mt-12">{sk ? "Formulár" : "Form"}</h2>
+        <p className="agency-body">
+          {sk
+            ? "Kontaktný formulár ukladá meno, pracovný e-mail, voliteľnú firmu, správu, jazyk, cestu stránky a UTM parametre, ak v adrese sú. Dávidovi príde interné upozornenie. Automatickú odpoveď odosielateľovi neposielame. Formulár chráni Cloudflare Turnstile. Skript Turnstile sa načíta, až keď je formulár na obrazovke alebo ho niekto použije."
+            : "The contact form stores the name, work email, optional company, message, language, page path, and UTM parameters when the address has them. David receives an internal notice. We do not send an automatic reply to the submitter. Cloudflare Turnstile protects the form. The Turnstile script loads only when the form is on screen or someone uses it."}
+        </p>
 
         <h2 className="agency-h2 mt-12">{sk ? "Kontakt" : "Contact"}</h2>
         <p className="agency-body">

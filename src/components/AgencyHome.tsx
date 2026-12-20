@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/translations";
 import { AgencyEmailButton } from "@/components/AgencyEmailButton";
 import { BookingCallButton } from "@/components/BookingCallButton";
+import { LeadForm } from "@/components/LeadForm";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { trackEvent } from "@/lib/analytics";
 import { homeCopy } from "@/lib/home-copy";
@@ -525,6 +526,12 @@ export function AgencyHome({ locale }: { locale: Locale }) {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="napisat" className="agency-lead">
+        <div className="agency-shell">
+          <LeadForm locale={locale} location="home_contact" />
         </div>
       </section>
 

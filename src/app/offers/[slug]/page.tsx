@@ -5,7 +5,9 @@ import { SiteShell } from "@/components/SiteShell";
 import { AgencyEmailButton } from "@/components/AgencyEmailButton";
 import { BookingCallButton } from "@/components/BookingCallButton";
 import { EngagementModels } from "@/components/EngagementModels";
+import { LeadForm } from "@/components/LeadForm";
 import { OfferViewTracker } from "@/components/OfferViewTracker";
+import type { LeadOffer } from "@/lib/lead-input";
 import { getLocale } from "@/lib/locale";
 import { isOfferRetired } from "@/lib/offers";
 import { offerBySlug, PUBLIC_OFFERS } from "@/lib/public-offers";
@@ -48,6 +50,8 @@ export default async function OfferLandingPage({ params }: Props) {
   const isSk = locale === "sk";
   const mailSubject = "mailSubject" in offer ? offer.mailSubject : offer.name.en;
   const mailHref = `mailto:david@stredan.sk?subject=${encodeURIComponent(mailSubject)}`;
+  const defaultOffer: LeadOffer =
+    slug === "pilot-agent" || slug === "ai-audit" ? slug : "other";
 
   return (
     <SiteShell locale={locale}>
@@ -99,6 +103,8 @@ export default async function OfferLandingPage({ params }: Props) {
             ? "Hovor trvá 45 minút a je na Google Meet. Kalendár je po anglicky. Tlačidlo ho len otvorí."
             : "The call is 45 minutes on Google Meet. The calendar is in English. The button only opens it."}
         </p>
+
+        <LeadForm locale={locale} defaultOffer={defaultOffer} location="offer" />
 
         <dl className="agency-bounds">
           <div>
