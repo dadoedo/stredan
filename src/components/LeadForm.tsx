@@ -53,7 +53,6 @@ function loadTurnstile(): Promise<TurnstileApi> {
     script.src = TURNSTILE_SRC;
     script.async = true;
     const timer = window.setTimeout(() => {
-      script.remove();
       reject(new Error("Turnstile failed to load"));
     }, 8000);
     script.onload = () => {
@@ -103,6 +102,7 @@ export function LeadForm({
   const widgetIdRef = useRef<string | null>(null);
   const submittingRef = useRef(false);
   const [armed, setArmed] = useState(false);
+  const [widgetEpoch, setWidgetEpoch] = useState(0);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
@@ -160,7 +160,7 @@ export function LeadForm({
         widgetIdRef.current = null;
       }
     };
-  }, [armed, siteKey]);
+  }, [armed, siteKey, widgetEpoch]);
 
   const resetTurnstile = () => {
     setToken("");
@@ -198,10 +198,11 @@ export function LeadForm({
 
     if (siteKey && !token) {
       setArmed(true);
+      setWidgetEpoch((value) => value + 1);
       try {
         await loadTurnstile();
       } catch {
-        // The next submit can retry the script load.
+        // The next submit can retry the script load and remount the widget.
       }
       setStatus("error");
       setFields({ form: t.turnstileWait });
