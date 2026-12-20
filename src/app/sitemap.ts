@@ -5,6 +5,8 @@ import { PUBLIC_OFFERS } from "@/lib/public-offers";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl, languageAlternates } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 function sitemapEntry(
   path: string,
   options?: { changeFrequency?: "weekly" | "monthly"; priority?: number },

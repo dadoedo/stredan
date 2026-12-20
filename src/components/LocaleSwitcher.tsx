@@ -10,6 +10,13 @@ type LocaleSwitcherProps = {
   className?: string;
 };
 
+function currentLocaleHref(pathname: string, target: Locale) {
+  if (typeof window === "undefined") {
+    return switchLocalePath(pathname, target);
+  }
+  return `${switchLocalePath(window.location.pathname, target)}${window.location.search}${window.location.hash}`;
+}
+
 export default function LocaleSwitcher({ locale, className }: LocaleSwitcherProps) {
   const otherLocale: Locale = locale === "sk" ? "en" : "sk";
   const t = ui[locale];
@@ -22,9 +29,14 @@ export default function LocaleSwitcher({ locale, className }: LocaleSwitcherProp
       hrefLang={otherLocale}
       aria-label={otherLocale === "sk" ? t.switchToSlovak : t.switchToEnglish}
       className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm transition-colors hover:opacity-80 ${className ?? "text-muted hover:text-foreground"}`}
-      onClick={() =>
-        trackEvent("locale_changed", { from: locale, to: otherLocale })
-      }
+      onClick={(event) => {
+        trackEvent("locale_changed", { from: locale, to: otherLocale });
+        const next = currentLocaleHref(pathname, otherLocale);
+        if (next !== href) {
+          event.preventDefault();
+          window.location.assign(next);
+        }
+      }}
     >
       {otherLocale === "sk" ? "SK" : "EN"}
     </a>
