@@ -5,7 +5,6 @@ import { AgencyEmailButton } from "@/components/AgencyEmailButton";
 import { SiteShell } from "@/components/SiteShell";
 import {
   CAREERS_EMAIL,
-  CAREERS_SITE,
   careerApplyHref,
   careerSalaryLabel,
   careerSalaryValue,
@@ -16,7 +15,8 @@ import {
   jobPostingJsonLd,
 } from "@/data/careers";
 import { getLocale } from "@/lib/locale";
-import { ogImage } from "@/lib/site";
+import { localizedHref } from "@/lib/i18n-path";
+import { routeMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,28 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `${role.title[locale]} · ${ui.metaTitle}`;
   const description = role.pitch[locale];
-  const url = `${CAREERS_SITE}/careers/${role.slug}`;
 
-  return {
+  return routeMetadata({
+    path: `/careers/${role.slug}`,
+    locale,
     title,
     description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: "Stredan",
-      locale: locale === "sk" ? "sk_SK" : "en_US",
-      type: "website",
-      images: [ogImage(locale)],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage(locale)],
-    },
-  };
+  });
 }
 
 export default async function CareerDetailPage({ params }: Props) {
@@ -92,7 +77,7 @@ export default async function CareerDetailPage({ params }: Props) {
       />
       <div className="agency-careers">
         <div className="agency-shell">
-        <Link href="/careers" className="agency-text-link agency-career-back">
+        <Link href={localizedHref(locale, "/careers")} className="agency-text-link agency-career-back">
           ← {ui.detailBack}
         </Link>
         <p className="agency-kicker">{ui.listKicker}</p>

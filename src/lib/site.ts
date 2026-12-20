@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localePath } from "@/lib/i18n-path";
 import type { Locale } from "@/lib/translations";
 
 export const SITE_ORIGIN = "https://stredan.sk";
@@ -15,14 +16,20 @@ export function ogImage(locale: Locale = "sk") {
   };
 }
 
-/**
- * Language is a cookie on one URL, not a separate path.
- * hreflang alternates would point sk and en at the same address, so they are omitted.
- */
 export function absoluteUrl(path: string): string {
   if (path === "/" || path === "") return `${SITE_ORIGIN}/`;
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_ORIGIN}${normalized}`;
+}
+
+export function languageAlternates(path: string) {
+  const sk = absoluteUrl(localePath("sk", path));
+  const en = absoluteUrl(localePath("en", path));
+  return {
+    sk,
+    en,
+    "x-default": sk,
+  };
 }
 
 export function routeMetadata(input: {
@@ -31,25 +38,29 @@ export function routeMetadata(input: {
   description: string;
   locale?: Locale;
 }): Metadata {
-  const url = absoluteUrl(input.path);
+  const locale = input.locale ?? "sk";
+  const url = absoluteUrl(localePath(locale, input.path));
   return {
     title: input.title,
     description: input.description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(input.path),
+    },
     openGraph: {
       title: input.title,
       description: input.description,
       url,
       siteName: "Stredan",
-      locale: input.locale === "en" ? "en_US" : "sk_SK",
+      locale: locale === "en" ? "en_US" : "sk_SK",
       type: "website",
-      images: [ogImage(input.locale)],
+      images: [ogImage(locale)],
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      images: [ogImage(input.locale)],
+      images: [ogImage(locale)],
     },
   };
 }

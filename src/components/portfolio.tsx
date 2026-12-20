@@ -5,6 +5,7 @@ import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { TagBadge } from "@/components/TagBadge";
 import { ui, type Locale } from "@/lib/translations";
 import { BADGE_CONFIG } from "@/lib/badges";
+import { localizedHref } from "@/lib/i18n-path";
 
 const PREVIEW_CHARS = 150;
 
@@ -79,7 +80,7 @@ export function ProjectCard({
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h3 className="font-heading text-lg font-semibold tracking-tight">
               <Link
-                href={`/projects/${project.slug}`}
+                href={localizedHref(locale, `/projects/${project.slug}`)}
                 className="transition-colors hover:text-muted"
               >
                 {title}
@@ -118,7 +119,7 @@ export function ProjectCard({
       {(project.url || project.appStoreUrl || project.playStoreUrl) && (
         <div className="mt-4 flex flex-wrap gap-4">
           <Link
-            href={`/projects/${project.slug}`}
+            href={localizedHref(locale, `/projects/${project.slug}`)}
             className="inline-flex min-h-11 items-center gap-1 text-sm text-muted underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:underline"
           >
             {locale === "sk" ? "Detail projektu" : "Project details"}
@@ -201,7 +202,7 @@ export function CompactProject({
         )}
         <div className="flex min-w-0 items-center gap-2">
           <Link
-            href={`/projects/${project.slug}`}
+            href={localizedHref(locale, `/projects/${project.slug}`)}
             className="min-w-0 truncate text-sm text-muted transition-colors hover:text-foreground"
           >
             {title}

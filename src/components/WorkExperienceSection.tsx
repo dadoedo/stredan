@@ -56,7 +56,11 @@ export function WorkExperienceSection({
     setActiveTab(tab);
     const hash = tab === "work" ? "#work" : "#experience";
     if (window.location.hash !== hash) {
-      window.history.replaceState(null, "", hash);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${hash}`,
+      );
     }
   };
 

@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ui, type Locale } from "@/lib/translations";
+import { localizedHref } from "@/lib/i18n-path";
 import LocaleSwitcher from "./LocaleSwitcher";
 
 const MENU_ANIMATION_DURATION = 200;
 
 export default function Header({ locale }: { locale: Locale }) {
   const t = ui[locale];
+  const href = (path: string) => localizedHref(locale, path);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
@@ -74,7 +76,7 @@ export default function Header({ locale }: { locale: Locale }) {
     <header className="header-agency w-full">
       <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-6">
         <Link
-          href="/"
+          href={href("/")}
           className="text-[15px] font-semibold tracking-tight text-foreground"
         >
           STREDAN
@@ -84,19 +86,19 @@ export default function Header({ locale }: { locale: Locale }) {
           className="hidden items-center gap-8 md:flex"
           aria-label={t.primaryNav}
         >
-          <Link href="/#ponuka" className={navLinkClass}>
+          <Link href={href("/#ponuka")} className={navLinkClass}>
             {t.navOffers}
           </Link>
-          <Link href="/about" className={navLinkClass}>
+          <Link href={href("/about")} className={navLinkClass}>
             {t.navAbout}
           </Link>
-          <Link href="/#work" className={navLinkClass}>
+          <Link href={href("/#work")} className={navLinkClass}>
             {t.work}
           </Link>
-          <Link href="/careers" className={navLinkClass}>
+          <Link href={href("/careers")} className={navLinkClass}>
             {t.navCareers}
           </Link>
-          <Link href="/#kontakt" className={navLinkClass}>
+          <Link href={href("/#kontakt")} className={navLinkClass}>
             {t.navCall}
           </Link>
           <LocaleSwitcher locale={locale} />
@@ -170,35 +172,35 @@ export default function Header({ locale }: { locale: Locale }) {
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-6">
                 <div className="space-y-1">
                   <Link
-                    href="/#ponuka"
+                    href={href("/#ponuka")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
                     {t.navOffers}
                   </Link>
                   <Link
-                    href="/#kontakt"
+                    href={href("/#kontakt")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
                     {t.navCall}
                   </Link>
                   <Link
-                    href="/about"
+                    href={href("/about")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
                     {t.navAbout}
                   </Link>
                   <Link
-                    href="/#work"
+                    href={href("/#work")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
                     {t.work}
                   </Link>
                   <Link
-                    href="/careers"
+                    href={href("/careers")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
@@ -208,14 +210,14 @@ export default function Header({ locale }: { locale: Locale }) {
                 <div className="my-2 h-px bg-border" />
                 <div className="space-y-1">
                   <Link
-                    href="/books"
+                    href={href("/books")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >
                     {t.heroLinkBooks}
                   </Link>
                   <Link
-                    href="/essays"
+                    href={href("/essays")}
                     onClick={closeMenu}
                     className="block min-h-11 rounded-lg px-4 py-3 text-base text-foreground transition-colors hover:bg-surface-2"
                   >

@@ -563,7 +563,10 @@ export function jobPostingJsonLd(role: CareerRole, locale: Locale): string {
       name: "Stredan",
       value: role.slug,
     },
-    url: `${CAREERS_SITE}/careers/${role.slug}`,
+    url:
+      locale === "en"
+        ? `${CAREERS_SITE}/en/careers/${role.slug}`
+        : `${CAREERS_SITE}/careers/${role.slug}`,
   };
 
   data.baseSalary = {

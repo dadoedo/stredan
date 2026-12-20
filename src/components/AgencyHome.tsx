@@ -8,6 +8,7 @@ import { BookingCallButton } from "@/components/BookingCallButton";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { trackEvent } from "@/lib/analytics";
 import { homeCopy } from "@/lib/home-copy";
+import { localizedHref } from "@/lib/i18n-path";
 
 const HIGHLIGHT = {
   sk: {
@@ -374,7 +375,7 @@ export function AgencyHome({ locale }: { locale: Locale }) {
                 {t.auditCta}
               </AgencyEmailButton>
               <Link
-                href="/offers/ai-audit"
+                href={localizedHref(locale, "/offers/ai-audit")}
                 className="agency-text-link"
                 onClick={() =>
                   trackEvent("cta_clicked", {
@@ -398,7 +399,7 @@ export function AgencyHome({ locale }: { locale: Locale }) {
                 {t.customCta}
               </AgencyEmailButton>
               <Link
-                href="/offers/custom-ai-app"
+                href={localizedHref(locale, "/offers/custom-ai-app")}
                 className="agency-text-link"
                 onClick={() =>
                   trackEvent("cta_clicked", {

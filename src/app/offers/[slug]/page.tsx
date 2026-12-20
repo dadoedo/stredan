@@ -10,6 +10,9 @@ import { getLocale } from "@/lib/locale";
 import { isOfferRetired } from "@/lib/offers";
 import { offerBySlug, PUBLIC_OFFERS } from "@/lib/public-offers";
 import { routeMetadata } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { offerJsonLd } from "@/lib/json-ld";
+import { localizedHref } from "@/lib/i18n-path";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -48,9 +51,10 @@ export default async function OfferLandingPage({ params }: Props) {
 
   return (
     <SiteShell locale={locale}>
+      <JsonLd data={offerJsonLd(slug, locale)} />
       <OfferViewTracker slug={slug} code={offer.code} name={offer.name[locale]} />
       <div className="agency-shell py-24">
-        <Link href="/#ponuka" className="agency-text-link">
+        <Link href={localizedHref(locale, "/#ponuka")} className="agency-text-link">
           ← {isSk ? "Späť na ponuku" : "Back to the offer"}
         </Link>
         <p className="agency-section-label mt-8">

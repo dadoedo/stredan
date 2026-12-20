@@ -6,6 +6,7 @@ import {
   careers,
 } from "@/data/careers";
 import type { Locale } from "@/lib/translations";
+import { localizedHref } from "@/lib/i18n-path";
 
 export function CareersTeaser({ locale }: { locale: Locale }) {
   const ui = careerUi[locale];
@@ -34,13 +35,13 @@ export function CareersTeaser({ locale }: { locale: Locale }) {
                 </p>
                 <p className="agency-offer-salary">{careerSalaryLine(role, locale)}</p>
               </div>
-              <Link href={`/careers/${role.slug}`} className="agency-offer-cta">
+              <Link href={localizedHref(locale, `/careers/${role.slug}`)} className="agency-offer-cta">
                 {ui.teaserView}
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/careers" className="agency-text-link">
+        <Link href={localizedHref(locale, "/careers")} className="agency-text-link">
           {ui.teaserAll} →
         </Link>
       </div>

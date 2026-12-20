@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ui, type Locale } from "@/lib/translations";
+import { localizedHref } from "@/lib/i18n-path";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
 
@@ -16,7 +17,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               &copy; {new Date().getFullYear()} Dávid Stredánsky
             </p>
             <div className="flex gap-6">
-              <Link href="/careers" className={linkClass}>
+              <Link href={localizedHref(locale, "/careers")} className={linkClass}>
                 {ui[locale].navCareers}
               </Link>
               <TrackedAnchor
@@ -60,7 +61,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               Trieda SNP 1707/59, 974 01 Banská Bystrica
             </p>
             <p className="mt-3 text-xs">
-              <a href="/privacy" className={linkClass}>
+              <a href={localizedHref(locale, "/privacy")} className={linkClass}>
                 {locale === "sk" ? "Ochrana súkromia" : "Privacy"}
               </a>
             </p>

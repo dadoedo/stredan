@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 import {
-  CAREERS_SITE,
   careerSalaryLine,
   careerStartLabel,
   careerUi,
   careers,
 } from "@/data/careers";
 import { getLocale } from "@/lib/locale";
-import { ogImage } from "@/lib/site";
+import { localizedHref } from "@/lib/i18n-path";
+import { routeMetadata } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -17,26 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = ui.metaTitle;
   const description = ui.metaDescription;
 
-  return {
+  return routeMetadata({
+    path: "/careers",
+    locale,
     title,
     description,
-    alternates: { canonical: `${CAREERS_SITE}/careers` },
-    openGraph: {
-      title,
-      description,
-      url: `${CAREERS_SITE}/careers`,
-      siteName: "Stredan",
-      locale: locale === "sk" ? "sk_SK" : "en_US",
-      type: "website",
-      images: [ogImage(locale)],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage(locale)],
-    },
-  };
+  });
 }
 
 export default async function CareersPage() {
@@ -65,7 +51,7 @@ export default async function CareersPage() {
                   <p className="agency-offer-salary">{salary}</p>
                 </div>
                 <Link
-                  href={`/careers/${role.slug}`}
+                  href={localizedHref(locale, `/careers/${role.slug}`)}
                   className="agency-offer-cta"
                 >
                   {ui.listView}
