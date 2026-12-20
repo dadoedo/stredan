@@ -45,18 +45,31 @@ function loadTurnstile(): Promise<TurnstileApi> {
   if (turnstileLoader) return turnstileLoader;
 
   turnstileLoader = new Promise<TurnstileApi>((resolve, reject) => {
-    const existing = document.querySelector(
-      `script[src="${TURNSTILE_SRC}"]`,
-    ) as HTMLScriptElement | null;
-    const script = existing ?? document.createElement("script");
+    document
+      .querySelectorAll(`script[src="${TURNSTILE_SRC}"]`)
+      .forEach((node) => node.remove());
+
+    const script = document.createElement("script");
     script.src = TURNSTILE_SRC;
     script.async = true;
+    const timer = window.setTimeout(() => {
+      script.remove();
+      reject(new Error("Turnstile failed to load"));
+    }, 8000);
     script.onload = () => {
+      window.clearTimeout(timer);
       if (window.turnstile) resolve(window.turnstile);
-      else reject(new Error("Turnstile failed to load"));
+      else {
+        script.remove();
+        reject(new Error("Turnstile failed to load"));
+      }
     };
-    script.onerror = () => reject(new Error("Turnstile failed to load"));
-    if (!existing) document.head.appendChild(script);
+    script.onerror = () => {
+      window.clearTimeout(timer);
+      script.remove();
+      reject(new Error("Turnstile failed to load"));
+    };
+    document.head.appendChild(script);
   }).catch((error) => {
     turnstileLoader = null;
     throw error;

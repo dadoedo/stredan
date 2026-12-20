@@ -1,17 +1,15 @@
+import { isCloudflareIp } from "@/lib/cloudflare-ips";
+
 export function clientIpFromHeaders(headers: Headers): string {
-  // Caddy overwrites these. Prefer them over CF-Connecting-IP, which a
-  // caller can spoof if they reach the origin without going through Cloudflare.
-  const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
+  const realIp = headers.get("x-real-ip")?.trim() ?? "";
+  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const peer = realIp || forwarded;
+  const cf = headers.get("cf-connecting-ip")?.trim() ?? "";
 
-  const forwarded = headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-
-  const cf = headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
-
+  // Caddy sets X-Real-IP to the immediate peer. Behind Cloudflare that peer is
+  // an edge address, so the visitor is CF-Connecting-IP. Trust that header only
+  // when the peer is Cloudflare; a direct origin hit can spoof it.
+  if (cf && (!peer || isCloudflareIp(peer))) return cf;
+  if (peer) return peer;
   return "unknown";
 }

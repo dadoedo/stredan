@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { clientIpFromHeaders } from "./client-ip";
+import { isCloudflareIp } from "./cloudflare-ips";
 import { handleLeadPost, type SavedInboundLead } from "./lead-handler";
 import { parseLeadPayload, validateLeadInput } from "./lead-input";
 import { createLeadRateLimiter } from "./lead-rate-limit";
@@ -59,27 +60,39 @@ describe("lead input", () => {
   });
 });
 
+describe("cloudflare IPs", () => {
+  test("recognizes published Cloudflare proxy ranges", () => {
+    assert.equal(isCloudflareIp("104.16.12.34"), true);
+    assert.equal(isCloudflareIp("198.51.100.8"), false);
+    assert.equal(isCloudflareIp("2606:4700::1"), true);
+  });
+});
+
 describe("client IP", () => {
-  test("prefers Caddy-controlled headers over a spoofable Cloudflare header", () => {
+  test("uses the visitor IP from Cloudflare and ignores a spoofed header on a direct hit", () => {
     assert.equal(
       clientIpFromHeaders(
         new Headers({
           "cf-connecting-ip": " 203.0.113.9 ",
           "x-real-ip": "198.51.100.8",
-          "x-forwarded-for": "198.51.100.1, 192.0.2.1",
         }),
       ),
       "198.51.100.8",
     );
     assert.equal(
       clientIpFromHeaders(
+        new Headers({
+          "cf-connecting-ip": "203.0.113.9",
+          "x-real-ip": "104.16.12.34",
+        }),
+      ),
+      "203.0.113.9",
+    );
+    assert.equal(
+      clientIpFromHeaders(
         new Headers({ "x-forwarded-for": "198.51.100.1, 192.0.2.1" }),
       ),
       "198.51.100.1",
-    );
-    assert.equal(
-      clientIpFromHeaders(new Headers({ "cf-connecting-ip": "203.0.113.9" })),
-      "203.0.113.9",
     );
   });
 });
