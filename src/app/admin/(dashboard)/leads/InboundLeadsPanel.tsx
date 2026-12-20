@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { inboundAttributionSummary } from "@/lib/inbound-attribution";
 import { prisma } from "@/lib/prisma";
 
 export async function InboundLeadsPanel() {
@@ -40,6 +41,7 @@ export async function InboundLeadsPanel() {
                 <th className="border-b border-border px-3 py-2 font-medium">Firma</th>
                 <th className="border-b border-border px-3 py-2 font-medium">Téma</th>
                 <th className="border-b border-border px-3 py-2 font-medium">Jazyk</th>
+                <th className="border-b border-border px-3 py-2 font-medium">Zdroj</th>
                 <th className="border-b border-border px-3 py-2 font-medium">Mail</th>
               </tr>
             </thead>
@@ -66,6 +68,9 @@ export async function InboundLeadsPanel() {
                   </td>
                   <td className="border-b border-border px-3 py-2 text-muted">
                     {row.locale}
+                  </td>
+                  <td className="border-b border-border px-3 py-2 text-muted">
+                    {inboundAttributionSummary(row) || "—"}
                   </td>
                   <td className="border-b border-border px-3 py-2 text-muted">
                     {row.emailSent ? "odoslaný" : row.emailError ? "chyba" : "—"}

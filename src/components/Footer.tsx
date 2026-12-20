@@ -3,6 +3,7 @@ import { ui, type Locale } from "@/lib/translations";
 import { localizedHref } from "@/lib/i18n-path";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
+import { ConsentSettingsButton } from "@/components/ConsentSettingsButton";
 
 export default function Footer({ locale }: { locale: Locale }) {
   const companyName = locale === "sk" ? "Stredan s. r. o." : "Stredan Ltd";
@@ -64,6 +65,8 @@ export default function Footer({ locale }: { locale: Locale }) {
               <a href={localizedHref(locale, "/privacy")} className={linkClass}>
                 {locale === "sk" ? "Ochrana súkromia" : "Privacy"}
               </a>
+              {" · "}
+              <ConsentSettingsButton locale={locale} />
             </p>
           </div>
         </div>

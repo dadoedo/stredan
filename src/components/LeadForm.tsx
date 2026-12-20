@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { trackEvent } from "@/lib/analytics";
+import {
+  attributionPayload,
+  currentAttribution,
+} from "@/lib/attribution";
+import { trackLeadConversion } from "@/lib/google-analytics";
 import { localizedHref } from "@/lib/i18n-path";
 import { leadCopy } from "@/lib/lead-copy";
 import {
@@ -75,15 +79,6 @@ function loadTurnstile(): Promise<TurnstileApi> {
   });
 
   return turnstileLoader;
-}
-
-function readUtm() {
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get("utm_source") ?? undefined,
-    utm_medium: params.get("utm_medium") ?? undefined,
-    utm_campaign: params.get("utm_campaign") ?? undefined,
-  };
 }
 
 export function LeadForm({
@@ -176,6 +171,7 @@ export function LeadForm({
     const form = event.currentTarget;
     const data = new FormData(form);
     const offerValue = String(data.get("offer") ?? "");
+    const attribution = currentAttribution();
     const payload = {
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
@@ -185,7 +181,7 @@ export function LeadForm({
       stredan_hp: String(data.get("stredan_hp") ?? ""),
       locale,
       pagePath: window.location.pathname,
-      ...readUtm(),
+      ...attributionPayload(attribution),
       turnstileToken: token,
     };
 
@@ -234,15 +230,12 @@ export function LeadForm({
         return;
       }
 
-      const utm = readUtm();
-      trackEvent("generate_lead", {
+      trackLeadConversion({
         locale,
         offer: offerValue || defaultOffer || undefined,
         page_path: window.location.pathname,
         location,
-        utm_source: utm.utm_source,
-        utm_medium: utm.utm_medium,
-        utm_campaign: utm.utm_campaign,
+        ...attributionPayload(attribution),
       });
       setStatus("success");
       form.reset();

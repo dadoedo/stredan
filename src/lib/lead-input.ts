@@ -12,6 +12,9 @@ export const LEAD_LIMITS = {
   messageMax: 4000,
   pagePath: 300,
   utm: 120,
+  clickId: 200,
+  landingPath: 300,
+  referrer: 500,
   token: 2048,
   honeypot: 200,
 } as const;
@@ -34,6 +37,13 @@ export type ParsedLeadInput = {
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+  utmTerm: string | null;
+  utmContent: string | null;
+  gclid: string | null;
+  fbclid: string | null;
+  msclkid: string | null;
+  landingPath: string | null;
+  referrer: string | null;
   honeypot: string;
   turnstileToken: string;
 };
@@ -71,6 +81,13 @@ export function parseLeadPayload(body: unknown): ParsedLeadInput {
     utmSource: cleanOptional(raw.utmSource ?? raw.utm_source, LEAD_LIMITS.utm),
     utmMedium: cleanOptional(raw.utmMedium ?? raw.utm_medium, LEAD_LIMITS.utm),
     utmCampaign: cleanOptional(raw.utmCampaign ?? raw.utm_campaign, LEAD_LIMITS.utm),
+    utmTerm: cleanOptional(raw.utmTerm ?? raw.utm_term, LEAD_LIMITS.utm),
+    utmContent: cleanOptional(raw.utmContent ?? raw.utm_content, LEAD_LIMITS.utm),
+    gclid: cleanOptional(raw.gclid, LEAD_LIMITS.clickId),
+    fbclid: cleanOptional(raw.fbclid, LEAD_LIMITS.clickId),
+    msclkid: cleanOptional(raw.msclkid, LEAD_LIMITS.clickId),
+    landingPath: sanitizeLandingPath(raw.landingPath ?? raw.landing_path),
+    referrer: cleanOptional(raw.referrer, LEAD_LIMITS.referrer),
     honeypot: cleanText(raw.stredan_hp, LEAD_LIMITS.honeypot),
     turnstileToken: cleanText(
       raw.turnstileToken ?? raw["cf-turnstile-response"],
@@ -81,6 +98,13 @@ export function parseLeadPayload(body: unknown): ParsedLeadInput {
 
 export function sanitizePagePath(value: unknown): string | null {
   const text = cleanText(value, LEAD_LIMITS.pagePath);
+  if (!text.startsWith("/")) return null;
+  if (text.startsWith("//") || text.includes("://")) return null;
+  return text;
+}
+
+export function sanitizeLandingPath(value: unknown): string | null {
+  const text = cleanText(value, LEAD_LIMITS.landingPath);
   if (!text.startsWith("/")) return null;
   if (text.startsWith("//") || text.includes("://")) return null;
   return text;

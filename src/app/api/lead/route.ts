@@ -18,6 +18,13 @@ export async function POST(request: Request) {
           utmSource: input.utmSource,
           utmMedium: input.utmMedium,
           utmCampaign: input.utmCampaign,
+          utmTerm: input.utmTerm,
+          utmContent: input.utmContent,
+          gclid: input.gclid,
+          fbclid: input.fbclid,
+          msclkid: input.msclkid,
+          landingPath: input.landingPath,
+          referrer: input.referrer,
         },
       });
       return {
@@ -32,6 +39,13 @@ export async function POST(request: Request) {
         utmSource: row.utmSource,
         utmMedium: row.utmMedium,
         utmCampaign: row.utmCampaign,
+        utmTerm: row.utmTerm,
+        utmContent: row.utmContent,
+        gclid: row.gclid,
+        fbclid: row.fbclid,
+        msclkid: row.msclkid,
+        landingPath: row.landingPath,
+        referrer: row.referrer,
       };
     },
     markEmailResult: async (id, result) => {

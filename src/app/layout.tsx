@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { getLocale } from "@/lib/locale";
 import LocaleScript from "@/components/LocaleScript";
 import { SkipLink } from "@/components/SkipLink";
 import { JsonLd } from "@/components/JsonLd";
+import { AttributionCapture } from "@/components/AttributionCapture";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { CONSENT_STORAGE_KEY, googleTagIds } from "@/lib/consent";
 import { organizationJsonLd } from "@/lib/json-ld";
 import { ogImage, SITE_ORIGIN } from "@/lib/site";
 
@@ -57,13 +61,68 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
+  const { ga4Id, adsId, loaderId } = googleTagIds({
+    ga4Id: process.env.NEXT_PUBLIC_GA4_ID,
+    adsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
+  });
+  const gtagConfig = [
+    ga4Id ? `gtag('config', ${JSON.stringify(ga4Id)});` : "",
+    adsId ? `gtag('config', ${JSON.stringify(adsId)});` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
   return (
     <html lang={locale}>
       <body className={`${dmSans.variable} antialiased`}>
+        {loaderId ? (
+          <>
+            <Script id="google-consent-default" strategy="beforeInteractive">
+              {`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+});
+try {
+  var stored = window.localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});
+  if (stored === 'granted' || stored === 'denied') {
+    gtag('consent', 'update', {
+      analytics_storage: stored,
+      ad_storage: stored,
+      ad_user_data: stored,
+      ad_personalization: stored
+    });
+  }
+} catch (e) {}
+              `}
+            </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(loaderId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-gtag-config" strategy="afterInteractive">
+              {`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = window.gtag || gtag;
+gtag('js', new Date());
+${gtagConfig}
+              `}
+            </Script>
+          </>
+        ) : null}
         <JsonLd data={organizationJsonLd()} />
         <LocaleScript locale={locale} />
         <SkipLink locale={locale} />
+        <AttributionCapture />
         {children}
+        <ConsentBanner locale={locale} />
       </body>
     </html>
   );

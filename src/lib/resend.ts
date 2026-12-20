@@ -14,7 +14,33 @@ export type LeadNotification = {
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+  utmTerm?: string | null;
+  utmContent?: string | null;
+  gclid?: string | null;
+  fbclid?: string | null;
+  msclkid?: string | null;
+  landingPath?: string | null;
+  referrer?: string | null;
 };
+
+function attributionSummary(lead: LeadNotification): string {
+  return (
+    [
+      lead.utmSource,
+      lead.utmMedium,
+      lead.utmCampaign,
+      lead.utmTerm,
+      lead.utmContent,
+      lead.gclid ? `gclid=${lead.gclid}` : null,
+      lead.fbclid ? `fbclid=${lead.fbclid}` : null,
+      lead.msclkid ? `msclkid=${lead.msclkid}` : null,
+      lead.landingPath,
+      lead.referrer,
+    ]
+      .filter(Boolean)
+      .join(" / ") || "—"
+  );
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -37,7 +63,7 @@ export function leadNotificationText(lead: LeadNotification): string {
     `Ponuka: ${lead.offer ?? "—"}`,
     `Jazyk: ${lead.locale}`,
     `Stránka: ${lead.pagePath ?? "—"}`,
-    `UTM: ${[lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean).join(" / ") || "—"}`,
+    `Zdroj: ${attributionSummary(lead)}`,
     "",
     lead.message,
     "",
@@ -53,11 +79,7 @@ export function leadNotificationHtml(lead: LeadNotification): string {
     ["Ponuka", lead.offer ?? "—"],
     ["Jazyk", lead.locale],
     ["Stránka", lead.pagePath ?? "—"],
-    [
-      "UTM",
-      [lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean).join(" / ") ||
-        "—",
-    ],
+    ["Zdroj", attributionSummary(lead)],
   ]
     .map(
       ([label, value]) =>
