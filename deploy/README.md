@@ -25,6 +25,9 @@ Path filters keep app and `services/agent-mcp` deploys independent. Manual: Acti
 | `PRODUCTION_SSH_KEY` | Deploy private key (`stredan_production_deploy`) |
 | `POSTGRES_PASSWORD` | Must match live DB role (first-boot `.env` only) |
 | `ADMIN_PASSWORD` | Admin panel password (first-boot `.env` only) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key, baked into the client bundle at image build |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret for `POST /api/lead` |
+| `RESEND_API_KEY` | Sends the internal notice to `david@stredan.sk` after a form submit |
 
 ### Environment variables
 
@@ -48,5 +51,5 @@ Builds locally, loads on the server, uses the same prod compose file.
 ## Expanding later
 
 - **cursor-profile.stredan.sk** — public API + demo for [`react-cursor-calendar`](https://www.npmjs.com/package/react-cursor-calendar). Merge `deploy/cursor-profile.caddy` into `/root/caddy/Caddyfile`. Same `stredan-app` container; Next.js rewrites the host.
-- **DB / Prisma migrations** — add `prisma/migrations`, then teach the deploy SSH step to run `prisma migrate deploy` (image currently ships the app only; prefer a one-shot migrate container or CI job over baking migrate into boot).
+- **DB / Prisma migrations** — inbound website leads live in `InboundLead`. Deploy copies `prisma/migrations/20261220190000_inbound_lead/migration.sql` and applies it with `psql` in `stredan-db`. The production image still does not run Prisma Migrate on boot.
 - **Extra services** — add compose services under `deploy/` and keep path filters on the workflow honest.

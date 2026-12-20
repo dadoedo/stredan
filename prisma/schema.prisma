@@ -436,3 +436,25 @@ model CursorProfileSnapshot {
 
   @@index([handle, capturedAt])
 }
+
+// Website contact form. Separate from outbound Lead/Company so inbound
+// submissions do not enter the RPO enrichment and send pipeline.
+model InboundLead {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  company     String?
+  message     String
+  offer       String?
+  locale      String   @default("sk")
+  pagePath    String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  emailSent   Boolean  @default(false)
+  emailError  String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([email])
+}

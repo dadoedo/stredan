@@ -10,6 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx --test src/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
     "seed:anderro": "tsx scripts/seed-anderro.ts",
     "seed:infinelabs": "tsx scripts/seed-infinelabs-job.ts",
     "seed:leadgen": "tsx scripts/seed-leadgen-offers.ts",

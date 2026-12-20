@@ -1683,3 +1683,120 @@ button.agency-btn-secondary:disabled {
   line-height: 1.55;
   color: var(--mist);
 }
+
+.agency-lead {
+  padding: 4.5rem 0 1rem;
+}
+
+.agency-lead-form {
+  margin-top: 1.5rem;
+  max-width: 52rem;
+  padding: 1.5rem 1.35rem 1.6rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.agency-lead-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.agency-lead-lead,
+.agency-lead-privacy,
+.agency-lead-field small {
+  margin-top: 0.55rem;
+  color: var(--mist);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.agency-lead-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .agency-lead-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.agency-lead-field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.agency-lead-grid .agency-lead-field {
+  margin-top: 0;
+}
+
+.agency-lead-field input,
+.agency-lead-field select,
+.agency-lead-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.agency-lead-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.agency-lead-field input:focus-visible,
+.agency-lead-field select:focus-visible,
+.agency-lead-field textarea:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 1px;
+}
+
+.agency-lead-error {
+  color: var(--burgundy);
+  font-size: 0.88rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.agency-lead-success {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.agency-lead-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.agency-lead-turnstile {
+  margin-top: 1rem;
+  min-height: 65px;
+}
+
+.agency-lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.agency-lead-privacy a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

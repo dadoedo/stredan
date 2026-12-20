@@ -1,0 +1,51 @@
+import type { Locale } from "@/lib/translations";
+import type { LeadOffer } from "@/lib/lead-input";
+
+export const leadCopy = {
+  sk: {
+    title: "Napíšte, ktorý proces vás brzdí",
+    lead: "Formulár uloží správu a Dávidovi príde interné upozornenie. Automatickú odpoveď vám neposielame. Odoslanie nie je objednávka.",
+    name: "Meno",
+    email: "Pracovný e-mail",
+    company: "Firma (nepovinné)",
+    offer: "Téma (nepovinné)",
+    offerPlaceholder: "Vyberte, ak viete",
+    offers: {
+      "pilot-agent": "Pilot: jeden AI agent na jeden proces",
+      "ai-audit": "AI audit",
+      other: "Iné",
+    } satisfies Record<LeadOffer, string>,
+    message: "Proces alebo správa",
+    messageHint: "Čo do procesu vstupuje, čo z neho má vyjsť, alebo čo chcete overiť auditom.",
+    submit: "Odoslať správu",
+    submitting: "Odosielam…",
+    success: "Správa je uložená. Ozveme sa na uvedený e-mail. Z tohto webu vám nepríde automatické potvrdenie.",
+    error: "Správu sa nepodarilo odoslať.",
+    fallback: "Napíšte na david@stredan.sk",
+    turnstileWait: "Overenie ešte beží. Skúste odoslať o chvíľu.",
+    privacy: "Údaje použijeme len na odpoveď. Viac na stránke súkromia.",
+  },
+  en: {
+    title: "Write which process is slowing you down",
+    lead: "The form stores the message and sends David an internal notice. We do not send you an automatic reply. Submitting is not an order.",
+    name: "Name",
+    email: "Work email",
+    company: "Company (optional)",
+    offer: "Topic (optional)",
+    offerPlaceholder: "Choose if you know",
+    offers: {
+      "pilot-agent": "Pilot: one AI agent for one process",
+      "ai-audit": "AI audit",
+      other: "Other",
+    } satisfies Record<LeadOffer, string>,
+    message: "Process or message",
+    messageHint: "What goes into the process, what should come out, or what you want an audit to check.",
+    submit: "Send the message",
+    submitting: "Sending…",
+    success: "The message is stored. We will reply to the email you entered. This site will not send you an automatic confirmation.",
+    error: "The message could not be sent.",
+    fallback: "Write to david@stredan.sk",
+    turnstileWait: "Verification is still running. Try sending again in a moment.",
+    privacy: "We use the details only to reply. More on the privacy page.",
+  },
+} as const satisfies Record<Locale, Record<string, unknown>>;

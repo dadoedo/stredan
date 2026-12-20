@@ -19,6 +19,7 @@ import {
 import { LeadsPagination } from "./LeadsPagination";
 import { LeadsSortHeader } from "./LeadsSortHeader";
 import { LeadsToolbar } from "./LeadsToolbar";
+import { InboundLeadsPanel } from "./InboundLeadsPanel";
 
 const PAGE_SIZE = 50;
 
@@ -139,6 +140,12 @@ export default async function AdminLeadsPage({
         </Link>
         , nie Cursor agent list.
       </p>
+
+      <InboundLeadsPanel />
+
+      <h3 className="mb-3 mt-10 font-heading text-lg font-semibold">
+        Outbound pipeline
+      </h3>
 
       <LeadsToolbar q={q} status={status} skip={skip} contact={contact} sort={sort} dir={dir} />
 
