@@ -198,11 +198,13 @@ export function LeadForm({
 
     if (siteKey && !token) {
       setArmed(true);
-      setWidgetEpoch((value) => value + 1);
-      try {
-        await loadTurnstile();
-      } catch {
-        // The next submit can retry the script load and remount the widget.
+      if (!widgetIdRef.current) {
+        setWidgetEpoch((value) => value + 1);
+        try {
+          await loadTurnstile();
+        } catch {
+          // The next submit can retry the script load and remount the widget.
+        }
       }
       setStatus("error");
       setFields({ form: t.turnstileWait });
