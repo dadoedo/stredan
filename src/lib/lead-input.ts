@@ -71,7 +71,7 @@ export function parseLeadPayload(body: unknown): ParsedLeadInput {
     utmSource: cleanOptional(raw.utmSource ?? raw.utm_source, LEAD_LIMITS.utm),
     utmMedium: cleanOptional(raw.utmMedium ?? raw.utm_medium, LEAD_LIMITS.utm),
     utmCampaign: cleanOptional(raw.utmCampaign ?? raw.utm_campaign, LEAD_LIMITS.utm),
-    honeypot: cleanText(raw.website ?? raw.company_website, LEAD_LIMITS.honeypot),
+    honeypot: cleanText(raw.stredan_hp, LEAD_LIMITS.honeypot),
     turnstileToken: cleanText(
       raw.turnstileToken ?? raw["cf-turnstile-response"],
       LEAD_LIMITS.token,

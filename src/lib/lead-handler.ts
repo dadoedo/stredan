@@ -45,6 +45,8 @@ export async function handleLeadPost(
 ): Promise<Response> {
   const env = deps.env ?? process.env;
   const ip = clientIpFromHeaders(request.headers);
+  const turnstileIp =
+    request.headers.get("cf-connecting-ip")?.trim() || ip;
   const limited = (deps.rateLimit ?? leadRateLimiter.check)(ip);
   if (!limited.ok) {
     return json(
@@ -77,7 +79,7 @@ export async function handleLeadPost(
     deps.verifyTurnstile ??
     ((args: { token: string; ip: string | null }) =>
       verifyTurnstileToken({ ...args, env }));
-  const turnstile = await verify({ token: input.turnstileToken, ip });
+  const turnstile = await verify({ token: input.turnstileToken, ip: turnstileIp });
   if (!turnstile.ok) {
     const status = turnstile.reason === "missing_secret" ? 503 : 400;
     return json(

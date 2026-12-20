@@ -99,6 +99,7 @@ export async function sendLeadNotification(
         text: leadNotificationText(lead),
         html: leadNotificationHtml(lead),
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) {

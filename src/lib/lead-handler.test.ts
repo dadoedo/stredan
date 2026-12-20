@@ -60,21 +60,26 @@ describe("lead input", () => {
 });
 
 describe("client IP", () => {
-  test("prefers Cloudflare, then the first forwarded hop", () => {
+  test("prefers Caddy-controlled headers over a spoofable Cloudflare header", () => {
     assert.equal(
       clientIpFromHeaders(
         new Headers({
           "cf-connecting-ip": " 203.0.113.9 ",
+          "x-real-ip": "198.51.100.8",
           "x-forwarded-for": "198.51.100.1, 192.0.2.1",
         }),
       ),
-      "203.0.113.9",
+      "198.51.100.8",
     );
     assert.equal(
       clientIpFromHeaders(
         new Headers({ "x-forwarded-for": "198.51.100.1, 192.0.2.1" }),
       ),
       "198.51.100.1",
+    );
+    assert.equal(
+      clientIpFromHeaders(new Headers({ "cf-connecting-ip": "203.0.113.9" })),
+      "203.0.113.9",
     );
   });
 });
@@ -103,7 +108,7 @@ describe("POST /api/lead handler", () => {
     let saved = 0;
     let mailed = 0;
     const response = await handleLeadPost(
-      jsonRequest({ ...validBody, website: "https://spam.test" }),
+      jsonRequest({ ...validBody, stredan_hp: "https://spam.test" }),
       {
         env: { NODE_ENV: "test" },
         rateLimit: () => ({ ok: true }),
@@ -191,11 +196,11 @@ describe("POST /api/lead handler", () => {
     };
 
     const first = await handleLeadPost(
-      jsonRequest(validBody, { "cf-connecting-ip": "203.0.113.10" }),
+      jsonRequest(validBody, { "x-real-ip": "203.0.113.10" }),
       deps,
     );
     const second = await handleLeadPost(
-      jsonRequest(validBody, { "cf-connecting-ip": "203.0.113.10" }),
+      jsonRequest(validBody, { "x-real-ip": "203.0.113.10" }),
       deps,
     );
     assert.equal(first.status, 200);

@@ -44,7 +44,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
   if (window.turnstile) return Promise.resolve(window.turnstile);
   if (turnstileLoader) return turnstileLoader;
 
-  turnstileLoader = new Promise((resolve, reject) => {
+  turnstileLoader = new Promise<TurnstileApi>((resolve, reject) => {
     const existing = document.querySelector(
       `script[src="${TURNSTILE_SRC}"]`,
     ) as HTMLScriptElement | null;
@@ -57,6 +57,9 @@ function loadTurnstile(): Promise<TurnstileApi> {
     };
     script.onerror = () => reject(new Error("Turnstile failed to load"));
     if (!existing) document.head.appendChild(script);
+  }).catch((error) => {
+    turnstileLoader = null;
+    throw error;
   });
 
   return turnstileLoader;
@@ -85,6 +88,7 @@ export function LeadForm({
   const rootRef = useRef<HTMLFormElement>(null);
   const widgetHostRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const submittingRef = useRef(false);
   const [armed, setArmed] = useState(false);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -154,7 +158,7 @@ export function LeadForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
+    if (submittingRef.current || status === "submitting") return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -165,7 +169,7 @@ export function LeadForm({
       company: String(data.get("company") ?? ""),
       message: String(data.get("message") ?? ""),
       offer: offerValue,
-      website: String(data.get("website") ?? ""),
+      stredan_hp: String(data.get("stredan_hp") ?? ""),
       locale,
       pagePath: window.location.pathname,
       ...readUtm(),
@@ -181,11 +185,17 @@ export function LeadForm({
 
     if (siteKey && !token) {
       setArmed(true);
+      try {
+        await loadTurnstile();
+      } catch {
+        // The next submit can retry the script load.
+      }
       setStatus("error");
       setFields({ form: t.turnstileWait });
       return;
     }
 
+    submittingRef.current = true;
     setStatus("submitting");
     setFields({});
 
@@ -201,6 +211,7 @@ export function LeadForm({
       };
 
       if (!response.ok || !result.ok) {
+        submittingRef.current = false;
         setStatus("error");
         setFields(result.fields ?? { form: t.error });
         resetTurnstile();
@@ -220,6 +231,7 @@ export function LeadForm({
       setStatus("success");
       form.reset();
     } catch {
+      submittingRef.current = false;
       setStatus("error");
       setFields({ form: t.error });
       resetTurnstile();
@@ -336,10 +348,10 @@ export function LeadForm({
       </label>
 
       <div className="agency-lead-hp" aria-hidden="true">
-        <label htmlFor={`${formId}-website`}>Website</label>
+        <label htmlFor={`${formId}-hp`}> </label>
         <input
-          id={`${formId}-website`}
-          name="website"
+          id={`${formId}-hp`}
+          name="stredan_hp"
           type="text"
           tabIndex={-1}
           autoComplete="off"
