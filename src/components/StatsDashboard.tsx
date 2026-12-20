@@ -27,6 +27,7 @@ import {
 } from "recharts";
 import type { StatsData } from "@/lib/stats";
 import type { Locale } from "@/lib/translations";
+import { localizedHref } from "@/lib/i18n-path";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 
 const CALENDAR_FILL_CLASS =
@@ -385,7 +386,7 @@ export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardP
                       {selectedTech.projects.map((p) => (
                         <Link
                           key={p.slug}
-                          href={`/projects/${p.slug}`}
+                          href={localizedHref(locale, `/projects/${p.slug}`)}
                           className="text-muted underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:underline"
                         >
                           {getProjectTitle(p)}
@@ -539,7 +540,7 @@ export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardP
                       {selectedInt.projects.map((p) => (
                         <Link
                           key={p.slug}
-                          href={`/projects/${p.slug}`}
+                          href={localizedHref(locale, `/projects/${p.slug}`)}
                           className="text-muted underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:underline"
                         >
                           {getProjectTitle(p)}

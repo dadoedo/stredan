@@ -8,6 +8,9 @@ import { getLocale } from "@/lib/locale";
 import { ui } from "@/lib/translations";
 import { CURSOR_HANDLE, getCursorProfile } from "@/lib/cursor-profile";
 import { routeMetadata } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { founderJsonLd } from "@/lib/json-ld";
+import { localizedHref } from "@/lib/i18n-path";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -61,6 +64,7 @@ export default async function AboutPage() {
 
   return (
     <SiteShell locale={locale}>
+      <JsonLd data={founderJsonLd(locale)} />
       <section className="flex min-h-[70vh] flex-col justify-center px-6">
         <div className="agency-shell">
           <p className="agency-section-label">
@@ -75,7 +79,7 @@ export default async function AboutPage() {
             <a href="#work" className="agency-btn-ghost">
               {t.heroLinkProjects}
             </a>
-            <a href="/books" className="agency-btn-ghost">
+            <a href={localizedHref(locale, "/books")} className="agency-btn-ghost">
               {t.heroLinkBooks}
             </a>
           </nav>

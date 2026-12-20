@@ -10,7 +10,8 @@ import { getLocale } from "@/lib/locale";
 import { prisma } from "@/lib/prisma";
 import { ui } from "@/lib/translations";
 import { BADGE_CONFIG } from "@/lib/badges";
-import { absoluteUrl } from "@/lib/site";
+import { routeMetadata } from "@/lib/site";
+import { localizedHref } from "@/lib/i18n-path";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -61,12 +62,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description =
     locale === "sk" ? project.descriptionSk : project.descriptionEn;
 
-  return {
+  return routeMetadata({
+    path: `/projects/${slug}`,
+    locale,
     title,
-    description: description ?? undefined,
-    alternates: { canonical: absoluteUrl(`/projects/${slug}`) },
-    openGraph: { url: absoluteUrl(`/projects/${slug}`) },
-  };
+    description: description ?? title,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -102,7 +103,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <SiteShell locale={locale}>
       <article className="agency-shell py-28">
           <Link
-            href="/#work"
+            href={localizedHref(locale, "/#work")}
             className="inline-flex items-center text-sm text-muted underline-offset-2 transition-colors hover:text-foreground hover:underline focus-visible:underline"
           >
             ← {t.backToProjects}

@@ -4,6 +4,8 @@ import "./globals.css";
 import { getLocale } from "@/lib/locale";
 import LocaleScript from "@/components/LocaleScript";
 import { SkipLink } from "@/components/SkipLink";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationJsonLd } from "@/lib/json-ld";
 import { ogImage, SITE_ORIGIN } from "@/lib/site";
 
 const dmSans = DM_Sans({
@@ -58,6 +60,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body className={`${dmSans.variable} antialiased`}>
+        <JsonLd data={organizationJsonLd()} />
         <LocaleScript locale={locale} />
         <SkipLink locale={locale} />
         {children}

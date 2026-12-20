@@ -1,11 +1,23 @@
-import { cookies } from "next/headers";
+import { headers } from "next/headers";
+import {
+  LOCALE_COOKIE,
+  LOCALE_HEADER,
+  localeFromPathname,
+} from "@/lib/i18n-path";
 import type { Locale } from "./translations";
 
-export const LOCALE_COOKIE = "NEXT_LOCALE";
+export { LOCALE_COOKIE };
 
 export async function getLocale(): Promise<Locale> {
-  const cookieStore = await cookies();
-  const locale = cookieStore.get(LOCALE_COOKIE)?.value;
-  if (locale === "en" || locale === "sk") return locale;
+  const headerStore = await headers();
+  const fromHeader = headerStore.get(LOCALE_HEADER);
+  if (fromHeader === "en" || fromHeader === "sk") return fromHeader;
+
+  const pathname =
+    headerStore.get("x-stredan-pathname") ??
+    headerStore.get("next-url") ??
+    "";
+  if (pathname) return localeFromPathname(pathname);
+
   return "sk";
 }

@@ -4,6 +4,7 @@ import { AnalyticsOptOut } from "@/components/AnalyticsOptOut";
 import { SiteShell } from "@/components/SiteShell";
 import { getLocale } from "@/lib/locale";
 import { routeMetadata } from "@/lib/site";
+import { localizedHref } from "@/lib/i18n-path";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -25,7 +26,7 @@ export default async function PrivacyPage() {
   return (
     <SiteShell locale={locale}>
       <div className="agency-shell py-24">
-        <Link href="/" className="agency-text-link">
+        <Link href={localizedHref(locale, "/")} className="agency-text-link">
           ← {sk ? "Domov" : "Home"}
         </Link>
         <h1 className="agency-h2 mt-8">
@@ -40,8 +41,8 @@ export default async function PrivacyPage() {
         <h2 className="agency-h2 mt-12">{sk ? "Jazyk" : "Language"}</h2>
         <p className="agency-body">
           {sk
-            ? "Cookie NEXT_LOCALE si pamätá slovenčinu alebo angličtinu, aby sa voľba pri ďalšom kliknutí nestratila. Pri prvej návšteve bez tejto cookie dostane slovenčina a čeština slovenskú stránku. Vyššia anglická preferencia prehliadača dostane anglickú. Prepínač jazyka túto voľbu prepíše."
-            : "The NEXT_LOCALE cookie remembers Slovak or English so the choice survives the next click. On a first visit without that cookie, Slovak and Czech get the Slovak page. A higher English browser preference gets English. The language switch overwrites that choice."}
+            ? "Slovenčina je na adresách bez predpony, napríklad stredan.sk/about. Angličtina je na adresách s predponou /en/, napríklad stredan.sk/en/about. Prepínač jazyka otvorí rovnakú stránku v druhom jazyku. Cookie NEXT_LOCALE si voľbu zapamätá."
+            : "Slovak is on the unprefixed addresses, for example stredan.sk/about. English is on the /en/ addresses, for example stredan.sk/en/about. The language switch opens the same page in the other language. The NEXT_LOCALE cookie remembers that choice."}
         </p>
 
         <h2 className="agency-h2 mt-12">{sk ? "Meranie" : "Measurement"}</h2>

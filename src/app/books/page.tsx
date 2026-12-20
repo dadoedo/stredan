@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 import { getLocale } from "@/lib/locale";
-import { absoluteUrl } from "@/lib/site";
+import { routeMetadata } from "@/lib/site";
+import { localizedHref } from "@/lib/i18n-path";
 
 const booksContent = {
   en: {
@@ -56,12 +57,12 @@ const recommendedBooks = [
 export async function generateMetadata() {
   const locale = await getLocale();
   const c = booksContent[locale];
-  return {
+  return routeMetadata({
+    path: "/books",
+    locale,
     title: c.title,
     description: c.intro,
-    alternates: { canonical: absoluteUrl("/books") },
-    openGraph: { url: absoluteUrl("/books") },
-  };
+  });
 }
 
 export default async function BooksPage() {
@@ -71,7 +72,7 @@ export default async function BooksPage() {
   return (
     <SiteShell locale={locale}>
       <div className="agency-shell py-24">
-        <Link href="/" className="agency-btn-ghost mb-8 inline-block text-sm">
+        <Link href={localizedHref(locale, "/")} className="agency-btn-ghost mb-8 inline-block text-sm">
           ← {c.backToHome}
         </Link>
 
