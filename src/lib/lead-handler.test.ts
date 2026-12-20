@@ -58,6 +58,34 @@ describe("lead input", () => {
     assert.equal(parsed.utmMedium, "email");
     assert.equal(parsed.utmCampaign, "jar");
   });
+
+  test("keeps click ids, landing path, and referrer after sanitizing", () => {
+    const parsed = parseLeadPayload({
+      ...validBody,
+      utm_term: "  agent  ",
+      utm_content: "hero",
+      gclid: "Cj0KCQ",
+      fbclid: "fb.1",
+      msclkid: "ms-1",
+      landingPath: "/?utm_source=newsletter",
+      referrer: "https://www.google.com/",
+    });
+    assert.equal(parsed.utmTerm, "agent");
+    assert.equal(parsed.utmContent, "hero");
+    assert.equal(parsed.gclid, "Cj0KCQ");
+    assert.equal(parsed.fbclid, "fb.1");
+    assert.equal(parsed.msclkid, "ms-1");
+    assert.equal(parsed.landingPath, "/?utm_source=newsletter");
+    assert.equal(parsed.referrer, "https://www.google.com/");
+
+    const unsafe = parseLeadPayload({
+      ...validBody,
+      landingPath: "https://evil.test",
+      gclid: "x".repeat(250),
+    });
+    assert.equal(unsafe.landingPath, null);
+    assert.equal(unsafe.gclid?.length, 200);
+  });
 });
 
 describe("cloudflare IPs", () => {
@@ -204,6 +232,13 @@ describe("POST /api/lead handler", () => {
           utmSource: input.utmSource,
           utmMedium: input.utmMedium,
           utmCampaign: input.utmCampaign,
+          utmTerm: input.utmTerm,
+          utmContent: input.utmContent,
+          gclid: input.gclid,
+          fbclid: input.fbclid,
+          msclkid: input.msclkid,
+          landingPath: input.landingPath,
+          referrer: input.referrer,
         }) satisfies SavedInboundLead,
       sendNotification: async () => ({ ok: true as const }),
     };
@@ -246,6 +281,13 @@ describe("POST /api/lead handler", () => {
             utmSource: input.utmSource,
             utmMedium: input.utmMedium,
             utmCampaign: input.utmCampaign,
+            utmTerm: input.utmTerm,
+            utmContent: input.utmContent,
+            gclid: input.gclid,
+            fbclid: input.fbclid,
+            msclkid: input.msclkid,
+            landingPath: input.landingPath,
+            referrer: input.referrer,
           };
           stored.push(row);
           return row;

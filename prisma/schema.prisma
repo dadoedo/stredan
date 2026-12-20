@@ -451,6 +451,13 @@ model InboundLead {
   utmSource   String?
   utmMedium   String?
   utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+  gclid       String?
+  fbclid      String?
+  msclkid     String?
+  landingPath String?
+  referrer    String?
   emailSent   Boolean  @default(false)
   emailError  String?
   createdAt   DateTime @default(now())

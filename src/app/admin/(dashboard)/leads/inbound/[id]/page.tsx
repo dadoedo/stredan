@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { presentInboundAttribution } from "@/lib/inbound-attribution";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminInboundLeadPage({
@@ -10,6 +11,7 @@ export default async function AdminInboundLeadPage({
   const { id } = await params;
   const lead = await prisma.inboundLead.findUnique({ where: { id } });
   if (!lead) notFound();
+  const attribution = presentInboundAttribution(lead);
 
   return (
     <div className="space-y-6">
@@ -39,14 +41,12 @@ export default async function AdminInboundLeadPage({
           <dt className="text-muted">Stránka</dt>
           <dd>{lead.pagePath ?? "—"}</dd>
         </div>
-        <div>
-          <dt className="text-muted">UTM</dt>
-          <dd>
-            {[lead.utmSource, lead.utmMedium, lead.utmCampaign]
-              .filter(Boolean)
-              .join(" / ") || "—"}
-          </dd>
-        </div>
+        {attribution.map((field) => (
+          <div key={field.label}>
+            <dt className="text-muted">{field.label}</dt>
+            <dd className="break-all">{field.value}</dd>
+          </div>
+        ))}
         <div>
           <dt className="text-muted">Interný e-mail</dt>
           <dd>

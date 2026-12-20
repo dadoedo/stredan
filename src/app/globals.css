@@ -1800,3 +1800,68 @@ button.agency-btn-secondary:disabled {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.consent-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 40;
+  max-width: 42rem;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 32px rgb(18 18 18 / 0.08);
+}
+
+.consent-banner-inner {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.consent-banner-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.consent-banner-copy,
+.consent-banner-status {
+  margin-top: 0.45rem;
+  color: var(--mist);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.consent-banner-copy a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.consent-settings-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@media (min-width: 720px) {
+  .consent-banner-inner {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}

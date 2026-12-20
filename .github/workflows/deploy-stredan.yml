@@ -72,6 +72,9 @@ jobs:
             NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=${{ secrets.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
             NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+            NEXT_PUBLIC_GA4_ID=${{ secrets.NEXT_PUBLIC_GA4_ID }}
+            NEXT_PUBLIC_GOOGLE_ADS_ID=${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_ID }}
+            NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL }}
           tags: |
             ${{ env.IMAGE }}:${{ steps.cfg.outputs.image_tag }}
             ${{ env.IMAGE }}:${{ github.sha }}
@@ -84,7 +87,7 @@ jobs:
           host: ${{ secrets.PRODUCTION_HOST }}
           username: ${{ secrets.PRODUCTION_USER }}
           key: ${{ secrets.PRODUCTION_SSH_KEY }}
-          source: deploy/docker-compose.prod.yml,deploy/stredan.caddy,deploy/.env.example,prisma/migrations/20261220190000_inbound_lead/migration.sql
+          source: deploy/docker-compose.prod.yml,deploy/stredan.caddy,deploy/.env.example,prisma/migrations/20261220190000_inbound_lead/migration.sql,prisma/migrations/20261220210000_inbound_lead_attribution/migration.sql
           target: ${{ steps.cfg.outputs.remote_dir }}/deploy
           strip_components: 1
           overwrite: true
@@ -108,6 +111,9 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_GA4_ID: ${{ secrets.NEXT_PUBLIC_GA4_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ vars.RESEND_FROM }}
@@ -115,7 +121,7 @@ jobs:
           host: ${{ secrets.PRODUCTION_HOST }}
           username: ${{ secrets.PRODUCTION_USER }}
           key: ${{ secrets.PRODUCTION_SSH_KEY }}
-          envs: GHCR_TOKEN,GHCR_USER,IMAGE,IMAGE_TAG,REMOTE_DIR,COMPOSE_FILE,APP_URL,POSTGRES_PASSWORD,ADMIN_PASSWORD,NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,NEXT_PUBLIC_POSTHOG_HOST,R2_ACCOUNT_ID,R2_BUCKET,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,NEXT_PUBLIC_TURNSTILE_SITE_KEY,TURNSTILE_SECRET_KEY,RESEND_API_KEY,RESEND_FROM
+          envs: GHCR_TOKEN,GHCR_USER,IMAGE,IMAGE_TAG,REMOTE_DIR,COMPOSE_FILE,APP_URL,POSTGRES_PASSWORD,ADMIN_PASSWORD,NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,NEXT_PUBLIC_POSTHOG_HOST,R2_ACCOUNT_ID,R2_BUCKET,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,NEXT_PUBLIC_TURNSTILE_SITE_KEY,NEXT_PUBLIC_GA4_ID,NEXT_PUBLIC_GOOGLE_ADS_ID,NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL,TURNSTILE_SECRET_KEY,RESEND_API_KEY,RESEND_FROM
           script: |
             set -euo pipefail
             mkdir -p "$REMOTE_DIR/deploy"
@@ -150,6 +156,9 @@ jobs:
             upsert_env R2_ACCESS_KEY_ID "${R2_ACCESS_KEY_ID:-}"
             upsert_env R2_SECRET_ACCESS_KEY "${R2_SECRET_ACCESS_KEY:-}"
             upsert_env NEXT_PUBLIC_TURNSTILE_SITE_KEY "${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}"
+            upsert_env NEXT_PUBLIC_GA4_ID "${NEXT_PUBLIC_GA4_ID:-}"
+            upsert_env NEXT_PUBLIC_GOOGLE_ADS_ID "${NEXT_PUBLIC_GOOGLE_ADS_ID:-}"
+            upsert_env NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL "${NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL:-}"
             if [[ -n "${TURNSTILE_SECRET_KEY:-}" ]]; then
               upsert_env TURNSTILE_SECRET_KEY "${TURNSTILE_SECRET_KEY}"
             fi
@@ -173,8 +182,11 @@ jobs:
             docker image prune -f
 
             INBOUND_SQL="$REMOTE_DIR/deploy/migrations/20261220190000_inbound_lead/migration.sql"
+            ATTRIBUTION_SQL="$REMOTE_DIR/deploy/migrations/20261220210000_inbound_lead_attribution/migration.sql"
             test -f "$INBOUND_SQL" || { echo "Missing $INBOUND_SQL"; exit 1; }
+            test -f "$ATTRIBUTION_SQL" || { echo "Missing $ATTRIBUTION_SQL"; exit 1; }
             docker exec -i stredan-db psql -v ON_ERROR_STOP=1 -U stredan -d stredan < "$INBOUND_SQL"
+            docker exec -i stredan-db psql -v ON_ERROR_STOP=1 -U stredan -d stredan < "$ATTRIBUTION_SQL"
 
             for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
               if docker exec stredan-app node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then
