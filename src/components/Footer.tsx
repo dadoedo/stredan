@@ -15,7 +15,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm">
-              &copy; {new Date().getFullYear()} Dávid Stredánsky
+              &copy; {new Date().getUTCFullYear()} Dávid Stredánsky
             </p>
             <div className="flex gap-6">
               <Link href={localizedHref(locale, "/careers")} className={linkClass}>

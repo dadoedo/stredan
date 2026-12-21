@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withNoTransformCacheControl } from "./src/lib/cache-control";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -6,6 +7,22 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   transpilePackages: ["react-cursor-calendar"],
   serverExternalPackages: ["@resvg/resvg-js"],
+  // Browser maps are generated for PostHog upload, then deleted before runtime.
+  productionBrowserSourceMaps: true,
+  async headers() {
+    return [
+      {
+        // Document routes only. Hashed /_next/static assets keep their own cache headers.
+        source: "/((?!_next/static|_next/image|ingest/).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: withNoTransformCacheControl(),
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

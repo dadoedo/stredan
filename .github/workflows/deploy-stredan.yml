@@ -75,6 +75,11 @@ jobs:
             NEXT_PUBLIC_GA4_ID=${{ secrets.NEXT_PUBLIC_GA4_ID }}
             NEXT_PUBLIC_GOOGLE_ADS_ID=${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_ID }}
             NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL }}
+            POSTHOG_HOST=${{ vars.POSTHOG_HOST || 'https://eu.posthog.com' }}
+            POSTHOG_ENV_ID=${{ vars.POSTHOG_ENV_ID || '255425' }}
+            GIT_SHA=${{ github.sha }}
+          secrets: |
+            POSTHOG_CLI_TOKEN=${{ secrets.POSTHOG_CLI_TOKEN }}
           tags: |
             ${{ env.IMAGE }}:${{ steps.cfg.outputs.image_tag }}
             ${{ env.IMAGE }}:${{ github.sha }}

@@ -90,6 +90,7 @@ export default async function AboutPage() {
         stats={stats}
         locale={locale}
         cursorProfile={cursorProfile}
+        renderedAt={new Date().toISOString()}
       />
 
       <WorkExperienceSection

@@ -11,6 +11,10 @@ import { ConsentBanner } from "@/components/ConsentBanner";
 import { CONSENT_STORAGE_KEY, googleTagIds } from "@/lib/consent";
 import { organizationJsonLd } from "@/lib/json-ld";
 import { ogImage, SITE_ORIGIN } from "@/lib/site";
+import {
+  CloudflareEmailOffEnd,
+  CloudflareEmailOffStart,
+} from "@/components/CloudflareEmailOff";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -40,6 +44,12 @@ export async function generateMetadata(): Promise<Metadata> {
       apple: "/apple-touch-icon.png",
     },
     manifest: "/site.webmanifest",
+    formatDetection: {
+      telephone: false,
+      date: false,
+      email: false,
+      address: false,
+    },
     openGraph: {
       title,
       description,
@@ -73,8 +83,12 @@ export default async function RootLayout({
     .join("\n");
 
   return (
-    <html lang={locale}>
-      <body className={`${dmSans.variable} antialiased`}>
+    <html lang={locale} suppressHydrationWarning>
+      <body
+        className={`${dmSans.variable} antialiased`}
+        suppressHydrationWarning
+      >
+        <CloudflareEmailOffStart />
         {loaderId ? (
           <>
             <Script id="google-consent-default" strategy="beforeInteractive">
@@ -123,6 +137,7 @@ ${gtagConfig}
         <AttributionCapture />
         {children}
         <ConsentBanner locale={locale} />
+        <CloudflareEmailOffEnd />
       </body>
     </html>
   );
