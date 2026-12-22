@@ -10,16 +10,22 @@ const nextConfig: NextConfig = {
   // Browser maps are generated for PostHog upload, then deleted before runtime.
   productionBrowserSourceMaps: true,
   async headers() {
+    const documentCache = [
+      {
+        key: "Cache-Control",
+        value: withNoTransformCacheControl(),
+      },
+    ];
     return [
       {
-        // Document routes only. Hashed /_next/static assets keep their own cache headers.
-        source: "/((?!_next/static|_next/image|ingest/).*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: withNoTransformCacheControl(),
-          },
-        ],
+        source: "/",
+        headers: documentCache,
+      },
+      {
+        // HTML documents only. Leave API, metadata, and public files on their own cache policy.
+        source:
+          "/:path((?!api/|_next/|ingest/)(?!.*\\.[a-zA-Z0-9]+$).*)",
+        headers: documentCache,
       },
     ];
   },

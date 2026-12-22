@@ -30,6 +30,8 @@ jobs:
               - "package-lock.json"
               - ".nvmrc"
               - "Dockerfile"
+              - ".dockerignore"
+              - "scripts/upload-posthog-sourcemaps.mjs"
               - "next.config.ts"
               - "tsconfig.json"
               - "postcss.config.mjs"
