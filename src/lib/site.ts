@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import { localePath } from "@/lib/i18n-path";
+import { homeCopy } from "@/lib/home-copy";
 import type { Locale } from "@/lib/translations";
 
 export const SITE_ORIGIN = "https://stredan.sk";
 
 export function ogImage(locale: Locale = "sk") {
   return {
-    url: "/og.jpg",
+    url: locale === "en" ? "/og-en.jpg" : "/og.jpg",
     width: 1200,
     height: 630,
-    alt:
-      locale === "en"
-        ? "One AI agent. One process."
-        : "Jeden AI agent. Jeden proces.",
+    alt: homeCopy[locale].ogAlt,
   };
 }
 

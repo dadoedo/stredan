@@ -11,40 +11,18 @@ import { trackEvent } from "@/lib/analytics";
 import { homeCopy } from "@/lib/home-copy";
 import { localizedHref } from "@/lib/i18n-path";
 
-const HIGHLIGHT = {
-  sk: {
-    process: "jeden proces",
-    fee: "jednorazová implementácia",
-    price: "Jednorazová cena",
-  },
-  en: {
-    process: "one process",
-    fee: "one-off implementation fee",
-    price: "One-off fee",
-  },
-} as const;
-
 function Scribble({ children }: { children: string }) {
   return <span className="agency-scribble">{children}</span>;
 }
 
-function withPhrase(
-  text: string,
-  phrase: string,
-  kind: "scribble" | "marker",
-) {
+/** Underlines one phrase with the brand line. One line per screen. */
+function withBrandLine(text: string, phrase: string) {
   const at = text.indexOf(phrase);
   if (at < 0) return text;
-  const mark =
-    kind === "scribble" ? (
-      <Scribble>{phrase}</Scribble>
-    ) : (
-      <span className="agency-marker">{phrase}</span>
-    );
   return (
     <>
       {text.slice(0, at)}
-      {mark}
+      <Scribble>{phrase}</Scribble>
       {text.slice(at + phrase.length)}
     </>
   );
@@ -256,8 +234,6 @@ function IntroCallButton({
 
 export function AgencyHome({ locale }: { locale: Locale }) {
   const t = homeCopy[locale];
-  const auditMail = `mailto:david@stredan.sk?subject=${encodeURIComponent(t.auditSubject)}`;
-  const customMail = `mailto:david@stredan.sk?subject=${encodeURIComponent(t.customSubject)}`;
 
   return (
     <div className="agency">
@@ -287,17 +263,16 @@ export function AgencyHome({ locale }: { locale: Locale }) {
             <p className="agency-kicker">{t.kicker}</p>
             <h1 className="agency-h1">
               <span className="agency-hero-title-full">
-                {withPhrase(t.headline, HIGHLIGHT[locale].process, "scribble")}
+                {withBrandLine(t.headline[0], t.headlineMark)}{" "}
+                <span className="agency-h1-turn">{t.headline[1]}</span>
               </span>
               <span className="agency-hero-title-short" aria-hidden="true">
-                <Scribble>{t.mobileTitle[0]}</Scribble>
+                {withBrandLine(t.mobileTitle[0], t.mobileMark)}
                 <br />
                 {t.mobileTitle[1]}
               </span>
             </h1>
-            <p className="agency-lede">
-              {withPhrase(t.lede, HIGHLIGHT[locale].fee, "marker")}
-            </p>
+            <p className="agency-lede">{t.lede}</p>
             <div className="agency-cta-row">
               <IntroCallButton locale={locale} location="hero" />
             </div>
@@ -318,9 +293,7 @@ export function AgencyHome({ locale }: { locale: Locale }) {
       </section>
       <div className="agency-hero-detail">
         <div className="agency-shell">
-          <p className="agency-lede">
-            {withPhrase(t.lede, HIGHLIGHT[locale].fee, "marker")}
-          </p>
+          <p className="agency-lede">{t.lede}</p>
           <AgencyEmailButton
             href="mailto:david@stredan.sk"
             className="agency-text-link agency-hero-mail"
@@ -335,83 +308,55 @@ export function AgencyHome({ locale }: { locale: Locale }) {
       <section id="ponuka" className="agency-offers">
         <div className="agency-shell">
           <Reveal>
-            <div className="agency-label-row">
-              <p className="agency-section-label">{t.offerEyebrow}</p>
-              <span className="agency-pill">{HIGHLIGHT[locale].price}</span>
-            </div>
+            <p className="agency-section-label">{t.offerEyebrow}</p>
             <h2 className="agency-h2">{t.offerTitle}</h2>
             <p className="agency-body">{t.offerLead}</p>
           </Reveal>
-          <div className="agency-bounds">
-            <div>
-              <h3>{t.includedTitle}</h3>
-              <ul>
-                {t.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="agency-bounds-out">
-              <h3>{t.excludedTitle}</h3>
-              <ul>
-                {t.excluded.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="agency-cta-row">
-            <IntroCallButton locale={locale} location="offer" />
-          </div>
           <div className="agency-paths">
-            <article className="agency-path">
-              <h3>{t.auditTitle}</h3>
-              <p>{t.auditBody}</p>
-              <AgencyEmailButton
-                href={auditMail}
-                className="agency-btn-secondary"
-                location="home_audit"
-                offer="ai-audit"
-              >
-                {t.auditCta}
-              </AgencyEmailButton>
-              <Link
-                href={localizedHref(locale, "/offers/ai-audit")}
-                className="agency-text-link"
-                onClick={() =>
-                  trackEvent("cta_clicked", {
-                    location: "home_audit",
-                    target: "ai-audit",
-                  })
-                }
-              >
-                {t.auditMore} →
-              </Link>
-            </article>
-            <article className="agency-path">
-              <h3>{t.customTitle}</h3>
-              <p>{t.customBody}</p>
-              <AgencyEmailButton
-                href={customMail}
-                className="agency-btn-secondary"
-                location="home_custom"
-                offer="custom-ai-app"
-              >
-                {t.customCta}
-              </AgencyEmailButton>
-              <Link
-                href={localizedHref(locale, "/offers/custom-ai-app")}
-                className="agency-text-link"
-                onClick={() =>
-                  trackEvent("cta_clicked", {
-                    location: "home_custom",
-                    target: "custom-ai-app",
-                  })
-                }
-              >
-                {t.customMore} →
-              </Link>
-            </article>
+            {t.services.map((service) => (
+              <article key={service.slug} className="agency-path">
+                <h3>{service.title}</h3>
+                <p>{service.body}</p>
+                <Link
+                  href={localizedHref(locale, `/offers/${service.slug}`)}
+                  className="agency-text-link"
+                  onClick={() =>
+                    trackEvent("cta_clicked", {
+                      location: "home_services",
+                      target: service.slug,
+                    })
+                  }
+                >
+                  {service.more} →
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="agency-entry">
+            <p className="agency-section-label">{t.entryEyebrow}</p>
+            <h3 className="agency-entry-title">{t.entryTitle}</h3>
+            <p className="agency-body">{t.entryLead}</p>
+            <div className="agency-bounds">
+              <div>
+                <h4>{t.includedTitle}</h4>
+                <ul>
+                  {t.included.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="agency-bounds-out">
+                <h4>{t.excludedTitle}</h4>
+                <ul>
+                  {t.excluded.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="agency-cta-row">
+              <IntroCallButton locale={locale} location="offer" />
+            </div>
           </div>
         </div>
       </section>

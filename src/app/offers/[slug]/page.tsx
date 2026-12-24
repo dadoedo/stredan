@@ -8,6 +8,7 @@ import { EngagementModels } from "@/components/EngagementModels";
 import { LeadForm } from "@/components/LeadForm";
 import { OfferViewTracker } from "@/components/OfferViewTracker";
 import type { LeadOffer } from "@/lib/lead-input";
+import { homeCopy } from "@/lib/home-copy";
 import { getLocale } from "@/lib/locale";
 import { isOfferRetired } from "@/lib/offers";
 import { offerBySlug, PUBLIC_OFFERS } from "@/lib/public-offers";
@@ -99,9 +100,7 @@ export default async function OfferLandingPage({ params }: Props) {
           )}
         </div>
         <p className="agency-cta-note">
-          {isSk
-            ? "Hovor trvá 45 minút a je na Google Meet. Kalendár je po anglicky. Tlačidlo ho len otvorí."
-            : "The call is 45 minutes on Google Meet. The calendar is in English. The button only opens it."}
+          {homeCopy[locale].note}
         </p>
 
         <LeadForm locale={locale} defaultOffer={defaultOffer} location="offer" />

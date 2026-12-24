@@ -4,58 +4,58 @@ export const PUBLIC_OFFERS = [
     code: "B",
     ctaKind: "booking" as const,
     name: {
-      sk: "Jeden agent na jeden proces",
-      en: "One agent for one process",
+      sk: "Jeden AI agent na jeden proces",
+      en: "One AI agent for one process",
     },
     description: {
       sk: "Jednorazovo nasadíme jedného agenta na jednu konkrétnu prácu vo firme. Konzultácia patrí k implementácii. Model, API, hosting a podpora sú osobitne.",
       en: "A one-off deployment of one agent for one concrete job in the company. Consultation is part of the implementation. Model, API, hosting, and support are separate.",
     },
     body: {
-      sk: "Najprv pomenujeme proces: čo doň vstupuje, čo z neho má vyjsť a kto to dnes robí. Potom agenta postavíme a odovzdáme. Predplatné modelu, API, hosting a prípadná ďalšia podpora nie sú v cene implementácie.",
-      en: "First we name the process: what goes in, what should come out, and who does it today. Then we build the agent and hand it over. Model subscriptions, API use, hosting, and any later support are not inside the implementation fee.",
+      sk: "Najmenší rozsah, v ktorom sa dá začať. Najprv pomenujeme proces: čo doň vstupuje, čo z neho má vyjsť a kto to dnes robí. Potom agenta postavíme a odovzdáme v prevádzke. Predplatné modelu, API, hosting a prípadná ďalšia podpora nie sú v cene implementácie.",
+      en: "The smallest scope to start with. First we name the process: what goes in, what should come out, and who does it today. Then we build the agent and hand it over running. Model subscriptions, API use, hosting, and any later support are not inside the implementation fee.",
     },
     cta: {
-      sk: "Vybrať termín úvodného hovoru",
-      en: "Choose a time for an intro call",
+      sk: "Vybrať termín hovoru s Dávidom",
+      en: "Pick a time to talk to Dávid",
     },
     forWhom: {
       sk: "Pre firmu, ktorá vie ukázať jednu opakovanú prácu a chce ju dať jednému agentovi.",
       en: "A company that can point to one repeated job and wants one agent on it.",
     },
     notFor: {
-      sk: "Pre koho chce naraz riešiť celú firmu, alebo ešte nevie, ktorý proces zobrať.",
-      en: "Anyone who wants the whole company done at once, or who cannot yet name the process.",
+      sk: "Pre koho ešte nevie, ktorý proces zobrať. Vtedy sa začína rozborom procesov.",
+      en: "Anyone who cannot yet name the process. That starts with a process review.",
     },
   },
   {
     slug: "ai-audit",
     code: "A",
     ctaKind: "email" as const,
-    mailSubject: "AI audit",
+    mailSubject: "Rozbor procesov",
     name: {
-      sk: "Audit, keď neviete, kde začať",
-      en: "An audit when you don’t know where to start",
+      sk: "Rozbor procesov, keď neviete, kde začať",
+      en: "A process review when you don’t know where to start",
     },
     description: {
-      sk: "Rozhovor o tom, či na váš problém agent sedí. Tlačidlo nič neobjednáva. Otvorí e-mail.",
-      en: "A conversation about whether an agent fits your problem. The button does not place an order. It opens an email.",
+      sk: "Prejdeme vaše procesy a povieme, kde AI pomôže, kde stačí lepšie nastavenie a kde nesedí. Inde tomu hovoria AI audit.",
+      en: "We go through your processes and say where AI helps, where better setup is enough, and where it does not fit. Elsewhere this is called an AI audit.",
     },
     body: {
-      sk: "Audit nie je objednávka na tlačidlo a na tejto stránke nemá cenu. Napíšete, čo vás brzdí. Ozveme sa a povieme, či má zmysel ísť ďalej, alebo či agent nie je správna cesta. Kliknutím sa nič nepotvrdí.",
-      en: "An audit is not an order button, and this page does not price it. You write what is slowing you down. We reply and say whether it is worth going further, or whether an agent is the wrong tool. The click confirms nothing.",
+      sk: "Inde tomu hovoria AI audit. U nás je to rozbor procesov a robí ho ten, kto to potom vie aj postaviť. Napíšete, čo vás brzdí. Prejdeme, čo do procesu vstupuje, čo z neho má vyjsť a kto to dnes robí ručne. Povieme, či má zmysel ísť ďalej, alebo či AI nie je správna cesta. Rozbor na tejto stránke nemá cenu a tlačidlo iba otvorí e-mail.",
+      en: "Elsewhere this is called an AI audit. Here it is a process review, done by the people who can then build it. You write what is slowing you down. We go through what enters the process, what should come out, and who does it by hand today. We say whether it is worth going further, or whether AI is the wrong tool. This page does not price the review, and the button only opens an email.",
     },
     cta: {
-      sk: "Napísať ohľadom auditu",
-      en: "Write about an audit",
+      sk: "Napísať ohľadom rozboru",
+      en: "Write about a review",
     },
     forWhom: {
-      sk: "Pre firmu, ktorá ešte nemá jeden proces, do ktorého by šla.",
-      en: "A company that does not yet have one process to commit to.",
+      sk: "Pre firmu, ktorá cíti, že sa práca niekde zasekáva, a ešte nevie, kde s AI začať.",
+      en: "A company that feels work getting stuck somewhere and does not yet know where to start with AI.",
     },
     notFor: {
-      sk: "Pre koho už vie, ktorý proces chce dať agentovi. Vtedy stačí úvodný hovor.",
-      en: "Anyone who already knows which process the agent should take. An intro call is enough.",
+      sk: "Pre koho už vie, ktorý proces chce riešiť. Vtedy stačí úvodný hovor.",
+      en: "Anyone who already knows which process to work on. An intro call is enough.",
     },
   },
   {
@@ -64,16 +64,16 @@ export const PUBLIC_OFFERS = [
     ctaKind: "email" as const,
     mailSubject: "Vlastný softvér",
     name: {
-      sk: "Vlastný softvér",
-      en: "Custom software",
+      sk: "Vlastní agenti a interné nástroje",
+      en: "Custom agents and internal tools",
     },
     description: {
-      sk: "Až keď jeden proces potrebuje vlastnú aplikáciu, nie len agenta nad tým, čo už máte.",
-      en: "For when one process needs its own application, not only an agent on what you already have.",
+      sk: "Keď proces potrebuje vlastného agenta alebo internú aplikáciu, nie len nastavenie toho, čo už máte.",
+      en: "For when a process needs its own agent or internal application, not only better setup of what you already have.",
     },
     body: {
-      sk: "Vlastný systém staviame, keď je jasné, čo má robiť. Nie je to prvá ponuka na webe. Napíšte, čo by mal systém zvládnuť.",
-      en: "We build a custom system when it is clear what it must do. It is not the first offer on the site, and it is not a monthly team rental. Write what the system would need to handle.",
+      sk: "Vlastného agenta alebo interný nástroj staviame, keď je jasné, čo má robiť. Napojíme ho na systémy, ktoré odsúhlasíte, a odovzdáme v prevádzke. Nie je to mesačný prenájom tímu. Napíšte, čo by mal systém zvládnuť.",
+      en: "We build a custom agent or internal tool once it is clear what it must do. We connect it to the systems you approve and hand it over running. It is not a monthly team rental. Write what the system would need to handle.",
     },
     cta: {
       sk: "Napísať ohľadom vlastného softvéru",
@@ -97,19 +97,19 @@ export const PUBLIC_OFFERS = [
       en: "Access and data in the deployment",
     },
     description: {
-      sk: "Súčasť nasadenia toho jedného agenta, nie samostatný balík.",
-      en: "Part of deploying that one agent, not a separate package.",
+      sk: "Súčasť každého nasadenia, nie samostatný balík.",
+      en: "Part of every deployment, not a separate package.",
     },
     body: {
-      sk: "Pri implementácii si povieme, ktoré systémy agent číta, kam idú dáta a kto drží kľúče. Prístupy zostávajú u vás. Nie je to oddelený produkt s vlastnou cenou na tejto stránke.",
-      en: "During the implementation we say which systems the agent reads, where the data goes, and who holds the keys. Access stays with you. This is not a separate product with its own price on this page.",
+      sk: "Pri každej implementácii si povieme, ktoré systémy AI číta, kam idú dáta a kto drží kľúče. Prístupy zostávajú u vás. Nie je to oddelený produkt s vlastnou cenou na tejto stránke.",
+      en: "In every implementation we say which systems the AI reads, where the data goes, and who holds the keys. Access stays with you. This is not a separate product with its own price on this page.",
     },
     cta: {
-      sk: "Vybrať termín úvodného hovoru",
-      en: "Choose a time for an intro call",
+      sk: "Vybrať termín hovoru s Dávidom",
+      en: "Pick a time to talk to Dávid",
     },
     forWhom: {
-      sk: "Keď vás pri agentovi zaujíma, kto má prístup a kam dáta idú.",
+      sk: "Keď vás pri AI zaujíma, kto má prístup a kam dáta idú.",
       en: "When what matters is who has access and where the data goes.",
     },
     notFor: {
@@ -126,16 +126,16 @@ export const PUBLIC_OFFERS = [
       en: "Connecting what you already use",
     },
     description: {
-      sk: "Agent sa napojí len na systémy, ktoré k tomu jednému procesu treba.",
-      en: "The agent connects only to the systems that one process needs.",
+      sk: "AI zapojíme do nástrojov a postupov, ktoré už máte. Napájame len to, čo k práci patrí a čo odsúhlasíte.",
+      en: "We build AI into the tools and routines you already have. We connect only what the work needs and what you approve.",
     },
     body: {
       sk: "Nie je to ďalší softvér v cenníku. Ak práca sedí v pošte, tabuľke alebo v systéme, ktorý už máte, napojíme to, čo k nej patrí. Čo neodsúhlasíte, nenapájame.",
       en: "This is not another product on a price list. If the job lives in email, a spreadsheet, or a system you already have, we connect what belongs to it. What you don’t approve, we don’t connect.",
     },
     cta: {
-      sk: "Vybrať termín úvodného hovoru",
-      en: "Choose a time for an intro call",
+      sk: "Vybrať termín hovoru s Dávidom",
+      en: "Pick a time to talk to Dávid",
     },
     forWhom: {
       sk: "Pre proces, ktorý už má svoje nástroje a nechcete kvôli nemu novú aplikáciu.",

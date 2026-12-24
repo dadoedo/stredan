@@ -75,11 +75,15 @@ export default function Header({ locale }: { locale: Locale }) {
   return (
     <header className="header-agency w-full">
       <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-6">
-        <Link
-          href={href("/")}
-          className="text-[15px] font-semibold tracking-tight text-foreground"
-        >
-          STREDAN
+        <Link href={href("/")} className="flex min-h-11 items-center">
+          {/* Optical small variant of the wordmark, made for 28–47 px. */}
+          <img
+            src="/brand/stredan-logo-light-small.svg"
+            alt="Stredan"
+            width={101}
+            height={28}
+            className="brand-logo"
+          />
         </Link>
 
         <nav

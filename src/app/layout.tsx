@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AttributionCapture } from "@/components/AttributionCapture";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { CONSENT_STORAGE_KEY, googleTagIds } from "@/lib/consent";
+import { homeCopy } from "@/lib/home-copy";
 import { organizationJsonLd } from "@/lib/json-ld";
 import { ogImage, SITE_ORIGIN } from "@/lib/site";
 
@@ -22,18 +23,16 @@ const dmSans = DM_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isSk = locale === "sk";
-  const title = isSk
-    ? "Jeden agent na jeden proces | Stredan"
-    : "One agent for one process | Stredan";
-  const description = isSk
-    ? "Jednorazovo nasadíme jedného AI agenta na jeden konkrétny proces vo firme. Konzultácia patrí k implementácii."
-    : "A one-off implementation of one AI agent for one concrete company process, plus consultation.";
+  const title = homeCopy[locale].metaTitle;
+  const description = homeCopy[locale].metaDescription;
   return {
     metadataBase: new URL(SITE_ORIGIN),
     title,
     description,
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
         { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
         { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       ],
