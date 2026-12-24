@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore, type ComponentProps } from "react";
 import Link from "next/link";
 import { GitHubCalendar } from "react-github-calendar";
 import "react-github-calendar/tooltips.css";
@@ -35,9 +35,9 @@ const CALENDAR_FILL_CLASS =
 
 function fillCalendarYear(
   activities: CursorCalendarActivity[],
+  now = new Date(),
 ): CursorCalendarActivity[] {
   const byDate = new Map(activities.map((activity) => [activity.date, activity]));
-  const now = new Date();
   const today = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
   );
@@ -91,6 +91,7 @@ interface StatsDashboardProps {
   stats: StatsData;
   locale: Locale;
   cursorProfile?: CursorProfile | null;
+  renderedAt: string;
 }
 
 function preparePieData<T extends { name: string; value: number }>(
@@ -143,7 +144,34 @@ function ChartDataTable({
   );
 }
 
-export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardProps) {
+function subscribeToHydration() {
+  return () => {};
+}
+
+function HydratedGitHubCalendar(
+  props: ComponentProps<typeof GitHubCalendar>,
+) {
+  // react-github-calendar starts in a loading state. react-activity-calendar
+  // then returns null on the client until a CSS animation is injected, while
+  // SSR still emits the calendar. That HTML mismatch is React #418 on /about.
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+  if (!hydrated) {
+    return <div className="h-[148px] w-full" aria-hidden />;
+  }
+  return <GitHubCalendar {...props} />;
+}
+
+export function StatsDashboard({
+  stats,
+  locale,
+  cursorProfile,
+  renderedAt,
+}: StatsDashboardProps) {
+  const renderedAtDate = new Date(renderedAt);
   const [activeTab, setActiveTab] = useState<TabId>("technologies");
   const [selectedTechSlug, setSelectedTechSlug] = useState<string | null>(null);
   const [selectedIntSlug, setSelectedIntSlug] = useState<string | null>(null);
@@ -741,7 +769,9 @@ export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardP
                 theme="cursor"
                 colorScheme="light"
                 framed={false}
-                transformData={fillCalendarYear}
+                transformData={(activities) =>
+                  fillCalendarYear(activities, renderedAtDate)
+                }
                 labels={{
                   totalCount:
                     locale === "sk"
@@ -796,7 +826,7 @@ export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardP
             }
             className={`block ${CALENDAR_FILL_CLASS}`}
           >
-            <GitHubCalendar
+            <HydratedGitHubCalendar
               username="dadoedo"
               colorScheme="light"
               theme={{
@@ -809,16 +839,19 @@ export function StatsDashboard({ stats, locale, cursorProfile }: StatsDashboardP
                 ],
               }}
               transformData={(contributions) => {
-                const now = new Date();
                 const startDate = new Date(
-                  now.getFullYear(),
-                  now.getMonth() - 11,
-                  1
+                  Date.UTC(
+                    renderedAtDate.getUTCFullYear(),
+                    renderedAtDate.getUTCMonth() - 11,
+                    1,
+                  ),
                 );
                 const endDate = new Date(
-                  now.getFullYear(),
-                  now.getMonth() + 1,
-                  0
+                  Date.UTC(
+                    renderedAtDate.getUTCFullYear(),
+                    renderedAtDate.getUTCMonth() + 1,
+                    0,
+                  ),
                 );
                 return contributions.filter((activity) => {
                   const date = new Date(activity.date);
