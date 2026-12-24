@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "react-cursor-calendar",
   description:
     "Activity calendar for public Cursor profiles. npm i react-cursor-calendar",
+  robots: { index: false, follow: false },
 };
 
 export default function CursorProfilePage() {

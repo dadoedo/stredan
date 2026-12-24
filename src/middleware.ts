@@ -9,12 +9,24 @@ import {
 } from "@/lib/i18n-path";
 import type { Locale } from "@/lib/translations";
 
+const NOINDEX_ROBOTS = "noindex, nofollow";
+
 function isCursorProfileHost(host: string) {
   const hostname = host.split(":")[0];
   return (
     hostname === "cursor-profile.stredan.sk" ||
     hostname.startsWith("cursor-profile.")
   );
+}
+
+function isCursorProfilePagePath(pathname: string) {
+  const path = stripLocalePrefix(pathname);
+  return path === "/cursor-profile" || path.startsWith("/cursor-profile/");
+}
+
+function withNoIndex(response: NextResponse) {
+  response.headers.set("X-Robots-Tag", NOINDEX_ROBOTS);
+  return response;
 }
 
 function withLocaleRequest(request: NextRequest, locale: Locale, pathname: string) {
@@ -44,25 +56,27 @@ export function middleware(request: NextRequest) {
       pathname.startsWith("/ingest") ||
       pathname.startsWith("/api/cursor-profile")
     ) {
-      return NextResponse.next();
+      return withNoIndex(NextResponse.next());
     }
     if (pathname.startsWith("/v1/")) {
       const url = request.nextUrl.clone();
       url.pathname = `/api/cursor-profile/${pathname.slice(4)}`;
-      return NextResponse.rewrite(url);
+      return withNoIndex(NextResponse.rewrite(url));
     }
     const url = request.nextUrl.clone();
     url.pathname = "/cursor-profile";
-    return NextResponse.rewrite(url);
+    return withNoIndex(NextResponse.rewrite(url));
   }
 
   const { pathname } = request.nextUrl;
   const locale = localeFromPathname(pathname);
+  const noIndexPage = isCursorProfilePagePath(pathname);
 
   if (locale === "en") {
     const stripped = stripLocalePrefix(pathname);
     if (isUnlocalizedPath(stripped) || stripped === "/llms.txt") {
-      return NextResponse.next();
+      const response = NextResponse.next();
+      return noIndexPage ? withNoIndex(response) : response;
     }
 
     const url = request.nextUrl.clone();
@@ -76,5 +90,8 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next({
     request: { headers: withLocaleRequest(request, "sk", pathname) },
   });
-  return withLocaleCookie(response, "sk");
+  return withLocaleCookie(
+    noIndexPage ? withNoIndex(response) : response,
+    "sk",
+  );
 }
