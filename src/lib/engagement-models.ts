@@ -9,7 +9,7 @@ type EngagementCopy = {
 export const engagementModels: Record<Locale, EngagementCopy> = {
   sk: {
     offersLead:
-      "Implementácia jedného agenta je jednorazová a patrí k nej konzultácia.",
+      "Pri jednom agentovi na jeden proces je implementácia jednorazová a patrí k nej konzultácia.",
     models: [
       {
         title: "Patrí k implementácii",
@@ -25,7 +25,7 @@ export const engagementModels: Record<Locale, EngagementCopy> = {
   },
   en: {
     offersLead:
-      "Implementing one agent is a one-off fee, and the consultation belongs with it.",
+      "For one agent on one process, the implementation is a one-off fee, and the consultation belongs with it.",
     models: [
       {
         title: "In the implementation",

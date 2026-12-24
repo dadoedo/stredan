@@ -118,9 +118,9 @@ export function llmsTxt(): string {
 
   return `# Stredan
 
-> Applied AI software agency in Slovakia. Stredan implements one AI agent for one concrete business process, for a one-off implementation fee. An AI audit is the entry offer when the company cannot yet name that process.
+> Applied AI company in Slovakia. Stredan gets AI into production inside companies: process review, AI workflow setup, and custom AI agents and internal tools. It builds and hands over what it proposes, rather than delivering a report of recommendations.
 
-Stredan s. r. o. is an Applied AI / Aplikované AI agency. The public site is bilingual: Slovak at the root URLs and English under /en/.
+Stredan s. r. o. is an Applied AI / Aplikované AI company. The public site is bilingual: Slovak at the root URLs and English under /en/.
 
 ## Company
 
@@ -135,11 +135,15 @@ Stredan s. r. o. is an Applied AI / Aplikované AI agency. The public site is bi
 
 ## Offer
 
-The main offer is one AI agent for one named process. Consultation belongs with the implementation. Model subscriptions, API use, hosting, and later support are separate.
+Stredan does three kinds of work, separately or together:
 
-An AI audit is a conversation about whether an agent fits. It is not an order button.
+- Process review: going through real company processes and saying where AI helps, where better setup is enough, and where it does not fit. Elsewhere this is called an AI audit.
+- AI workflow setup: tools, models, access, data rules, and AI built into routines people already have.
+- Custom AI agents and internal tools, connected to the systems the company approves and handed over running in production.
 
-Custom software is available when one process needs its own application. Access, data, and connecting existing systems are part of deploying that one agent.
+"One AI agent. One process." is the smallest entry format: one agent for one named process, for a one-off implementation fee with consultation. It is a way to start, not the limit of the offer. Model subscriptions, API use, hosting, and later support are separate.
+
+Access and keys stay with the client.
 
 ${offerLines}
 

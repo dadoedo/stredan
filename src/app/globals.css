@@ -49,27 +49,31 @@
   --muted-foreground: 30 4% 35%;
   --accent: 40 15% 92%;
   --accent-foreground: 0 0% 7%;
-  --destructive: 0 72% 51%;
+  --destructive: 13 80% 40%;
   --destructive-foreground: 0 0% 98%;
   --input: 35 12% 88%;
   --border: 35 12% 88%;
   --surface: 0 0% 100%;
   --surface-2: 40 20% 97%;
-  --ring: 355 78% 50%;
-  --brand: 355 78% 50%;
+  --ring: 352 59% 30%;
+  --brand: 352 59% 30%;
   --brand-dim: 25 30% 41%;
   --radius: 0.5rem;
-  --ink: #121212;
-  --paper: #f7f5f2;
-  --mist: #5c5854;
-  --line: #e4dfd8;
-  --mark: #e11d2e;
-  --mark-text: #9b1224;
-  --burgundy: #7a1f2b;
+  /* Brand v2 roles. One red: burgundy. See BRAND_GUIDE_V2, section 6. */
+  --ink: #121212; /* text and logo on light; never a background */
+  --paper: #f7f5f2; /* main background */
+  --panel: #ffffff; /* cards, forms, logo band */
+  --mist: #5c5854; /* secondary text on light */
+  --line: #e4dfd8; /* decorative rules and card borders only */
+  --line-strong: #86817b; /* form control borders (3:1 on paper and white) */
+  --burgundy: #7a1f2b; /* brand: the line, CTAs, links, kickers */
   --burgundy-hover: #5e1621;
-  --burgundy-tint: #f4e6e8;
-  --burgundy-mark: #e4bfc6;
-  --panel: #ffffff;
+  --burgundy-tint: #f4e6e8; /* small hover/selected states, text on burgundy */
+  --burgundy-mark: #e4bfc6; /* rose: fine marks on burgundy/oxblood only, never a fill */
+  --oxblood: #1c070c; /* the only dark background */
+  --on-dark-muted: #b8b0a6; /* secondary text on oxblood */
+  --danger: #b93815; /* form errors; not a brand colour */
+  --success: #17603c; /* confirmations; not a brand colour */
 }
 
 /* ─── Admin (light, high-contrast, Cursor-inspired) ─── */
@@ -358,17 +362,6 @@ button.agency-btn-primary:disabled {
 .agency-btn-primary:focus-visible {
   background-color: var(--burgundy-hover);
   color: var(--paper);
-}
-
-.agency-btn-mark {
-  background-color: var(--mark);
-  border-color: var(--mark);
-}
-
-.agency-btn-mark:hover,
-.agency-btn-mark:focus-visible {
-  background-color: var(--ink);
-  border-color: var(--ink);
 }
 
 .agency-btn-ghost {
@@ -678,21 +671,16 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-scribble {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.2C16 3.1 24 8 42 5C60 2.2 74 8.4 94 4.6C106 2.8 114 6.4 119 4.2' fill='none' stroke='%237A1F2B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left 96%;
-  background-size: 100% 0.36em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  /* The brand line: straight, 0.09em thick, 0.12em under the baseline. One per screen. */
+  text-decoration-line: underline;
+  text-decoration-color: var(--burgundy);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
 }
 
-.agency-marker {
-  background-image: linear-gradient(var(--burgundy-mark), var(--burgundy-mark));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 0.42em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.agency-h1-turn {
+  display: block;
 }
 
 .agency-label-row {
@@ -722,7 +710,7 @@ button.agency-btn-secondary:disabled {
 .agency-logos {
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  background: var(--panel);
 }
 
 .agency-logo-marquee {
@@ -772,11 +760,6 @@ button.agency-btn-secondary:disabled {
 .agency-logo-link:hover {
   transform: translateY(-2px);
   background: rgba(0, 0, 0, 0.04);
-}
-
-.agency-logo-link:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 
 .agency-logo-img {
@@ -998,7 +981,7 @@ button.agency-btn-secondary:disabled {
 .agency-stack {
   padding: 4rem 0;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  background: var(--panel);
 }
 
 .agency-stack-grid {
@@ -1045,55 +1028,14 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-offers {
-  position: relative;
-  isolation: isolate;
   padding: 4rem 0;
   border-top: 1px solid var(--line);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(
-      90deg,
-      var(--paper) 0%,
-      var(--paper) 48%,
-      color-mix(in srgb, var(--paper) 72%, transparent) 64%,
-      transparent 80%
-    ),
-    url("/backgrounds/bg-organic-waves.webp");
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: cover;
+  background: var(--paper);
 }
 
-.agency-offers .agency-shell {
-  position: relative;
-  z-index: 1;
-}
-
-@media (min-width: 960px) {
-  .agency-offers .agency-shell {
-    width: min(42rem, 58%);
-    margin-right: auto;
-    margin-left: max(1.5rem, calc((100% - 1180px) / 2));
-  }
-}
-
-@media (max-width: 959px) {
-  .agency-offers {
-    background-image: none;
-    padding-bottom: 7.5rem;
-  }
-
-  .agency-offers::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: min(42%, 10rem);
-    height: 6.5rem;
-    pointer-events: none;
-    background: url("/backgrounds/bg-organic-waves.webp") right bottom / 280% auto no-repeat;
-    mask-image: linear-gradient(to top left, #000 10%, transparent 70%);
-  }
+.agency-offers .agency-h2,
+.agency-offers .agency-body {
+  max-width: 44rem;
 }
 
 .agency-engagement {
@@ -1256,38 +1198,11 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-final {
-  position: relative;
-  isolation: isolate;
+  /* The one solid burgundy area on the page. Flat: no texture, no gradient. */
   padding: 4.5rem 0 5.5rem;
   border-top: none;
-  background-color: var(--burgundy);
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--burgundy) 46%, transparent),
-      color-mix(in srgb, var(--burgundy) 46%, transparent)
-    ),
-    url("/backgrounds/bg-burgundy-band.webp");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  background: var(--burgundy);
   color: var(--paper);
-}
-
-.agency-final::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 72% 78% at 50% 46%,
-    color-mix(in srgb, var(--burgundy) 78%, #1c070c) 0%,
-    transparent 74%
-  );
-}
-
-.agency-final > .agency-shell {
-  position: relative;
-  z-index: 1;
 }
 
 .agency-final .agency-h2,
@@ -1398,6 +1313,7 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-bounds h3,
+.agency-bounds h4,
 .agency-bounds dt {
   font-size: 1.05rem;
   font-weight: 700;
@@ -1455,10 +1371,33 @@ button.agency-btn-secondary:disabled {
   line-height: 1.55;
 }
 
+.agency-path .agency-text-link {
+  margin-top: 0.85rem;
+}
+
 @media (min-width: 800px) {
   .agency-paths {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
   }
+}
+
+.agency-entry {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ink);
+}
+
+.agency-entry-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.agency-entry .agency-body {
+  max-width: 44rem;
 }
 
 .agency-examples {
@@ -1509,28 +1448,8 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-faq-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding: 4rem 0;
   border-top: 1px solid var(--line);
-}
-
-.agency-faq-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.55;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' fill='none'%3E%3Cpath d='M0 28c28 10 48-16 80-8s40 22 72 10 48-18 88-6' stroke='%237A1F2B' stroke-opacity='.28'/%3E%3Cpath d='M0 62c32 12 52-14 84-6s36 20 68 8 44-16 88-4' stroke='%23121212' stroke-opacity='.16'/%3E%3Cpath d='M0 96c24 8 44-12 76-4s40 16 64 6 40-14 100-2' stroke='%237A1F2B' stroke-opacity='.2'/%3E%3C/svg%3E");
-  background-size: 240px 120px;
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-}
-
-.agency-faq-section > .agency-shell {
-  position: relative;
-  z-index: 1;
 }
 
 .agency-faq {
@@ -1604,6 +1523,12 @@ button.agency-btn-secondary:disabled {
   border-top: 1px solid var(--line);
   background: var(--paper);
   color: var(--mist);
+}
+
+.header-agency .brand-logo {
+  display: block;
+  height: 28px;
+  width: auto;
 }
 
 .footer-agency a {
@@ -1743,8 +1668,8 @@ button.agency-btn-secondary:disabled {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.6rem 0.75rem;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
   color: var(--ink);
   font: inherit;
   font-weight: 400;
@@ -1763,13 +1688,14 @@ button.agency-btn-secondary:disabled {
 }
 
 .agency-lead-error {
-  color: var(--burgundy);
+  color: var(--danger);
   font-size: 0.88rem;
   font-style: normal;
   font-weight: 600;
 }
 
 .agency-lead-success {
+  color: var(--success);
   font-size: 1.05rem;
   line-height: 1.55;
 }

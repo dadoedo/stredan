@@ -4,9 +4,10 @@ import { localizedHref } from "@/lib/i18n-path";
 import { OpensInNewTab } from "@/components/OpensInNewTab";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ConsentSettingsButton } from "@/components/ConsentSettingsButton";
+import { ORGANIZATION_NAME } from "@/lib/json-ld";
 
 export default function Footer({ locale }: { locale: Locale }) {
-  const companyName = locale === "sk" ? "Stredan s. r. o." : "Stredan Ltd";
+  const companyName = ORGANIZATION_NAME;
   const linkClass = "text-sm underline-offset-2 hover:underline";
 
   return (
@@ -15,7 +16,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm">
-              &copy; {new Date().getUTCFullYear()} Dávid Stredánsky
+              &copy; {new Date().getUTCFullYear()} {companyName}
             </p>
             <div className="flex gap-6">
               <Link href={localizedHref(locale, "/careers")} className={linkClass}>

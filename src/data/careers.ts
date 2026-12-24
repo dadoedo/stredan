@@ -337,7 +337,7 @@ export const careerUi: Record<Locale, CareerUi> = {
     listKicker: "Kariéra",
     listTitle: "Hľadáme ľudí",
     listLede:
-      "Stredan stavia AI agentov na jeden konkrétny proces, plus vývoj na mieru a AI audity. Tri otvorené miesta.",
+      "Stredan zavádza AI do firemných procesov: rozbor procesov, nastavenie práce s AI, vlastní agenti a interné nástroje. Tri otvorené miesta.",
     listView: "Pozrieť pozíciu",
     detailBack: "Všetky pozície",
     responsibilities: "Náplň práce",
@@ -366,7 +366,7 @@ export const careerUi: Record<Locale, CareerUi> = {
     listKicker: "Careers",
     listTitle: "We're hiring",
     listLede:
-      "Stredan builds AI agents for one concrete business process, plus custom development and AI audits. Three open roles.",
+      "Stredan gets AI into production inside companies: process review, AI workflow setup, custom agents and internal tools. Three open roles.",
     listView: "View role",
     detailBack: "All roles",
     responsibilities: "Responsibilities",
