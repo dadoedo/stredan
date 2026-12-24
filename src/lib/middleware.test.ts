@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { NextRequest } from "next/server";
-import { middleware } from "./middleware";
+import { middleware } from "../middleware";
 
 function request(url: string, host: string) {
   return new NextRequest(url, { headers: { host } });
