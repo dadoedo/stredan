@@ -13,6 +13,7 @@ docs
 cv
 backups
 services
-scripts
+scripts/*
+!scripts/upload-posthog-sourcemaps.mjs
 deploy.sh
 eslint.config.mjs
