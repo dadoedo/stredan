@@ -7,6 +7,7 @@ import {
   localeFromPathname,
   stripLocalePrefix,
 } from "@/lib/i18n-path";
+import { trailingSlashRedirectUrl } from "@/lib/trailing-slash";
 import type { Locale } from "@/lib/translations";
 
 const NOINDEX_ROBOTS = "noindex, nofollow";
@@ -45,9 +46,19 @@ function withLocaleCookie(response: NextResponse, locale: Locale) {
 }
 
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  // NextURL keeps the request trailing slash when formatting href, so build
+  // the Location from a plain URL.
+  const trailingSlashDestination = trailingSlashRedirectUrl(
+    request.method,
+    new URL(request.url),
+  );
+  if (trailingSlashDestination) {
+    return NextResponse.redirect(trailingSlashDestination, 308);
+  }
+
   const host = request.headers.get("host") ?? "";
   if (isCursorProfileHost(host)) {
-    const { pathname } = request.nextUrl;
     if (
       pathname.startsWith("/_next") ||
       pathname.startsWith("/favicon") ||
@@ -68,7 +79,6 @@ export function middleware(request: NextRequest) {
     return withNoIndex(NextResponse.rewrite(url));
   }
 
-  const { pathname } = request.nextUrl;
   const locale = localeFromPathname(pathname);
   const noIndexPage = isCursorProfilePagePath(pathname);
 

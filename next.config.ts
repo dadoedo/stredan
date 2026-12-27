@@ -4,7 +4,11 @@ import { withNoTransformCacheControl } from "./src/lib/cache-control";
 const nextConfig: NextConfig = {
   output: "standalone",
   agentRules: false,
+  // PostHog /ingest/ rewrites need trailing slashes preserved. Public pages
+  // are canonicalized with a 308 in middleware instead.
   skipTrailingSlashRedirect: true,
+  // Keep generateMetadata output in <head> for every client with a User-Agent.
+  htmlLimitedBots: /.*/,
   transpilePackages: ["react-cursor-calendar"],
   serverExternalPackages: ["@resvg/resvg-js"],
   // Browser maps are generated for PostHog upload, then deleted before runtime.
